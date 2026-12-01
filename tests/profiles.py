@@ -1,12 +1,12 @@
-"""Configuration and utilities for schema profiles (legacy vs. level1) used in tests."""
+"""Configuration and utilities for schema profiles (legacy vs. michi) used in tests."""
 from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
 
-import ms_dcat_ap.datamodel.ms_dcat_ap_pydantic as legacy_model
-import ms_dcat_ap.datamodel.ms_dcat_ap_level1_pydantic as level1_model
+import ms_dcat_ap.datamodel.ms_dcat_ap_legacy_pydantic as legacy_model
+import ms_dcat_ap.datamodel.ms_dcat_ap_michi_pydantic as michi_model
 
 DATA_DIR = Path(__file__).parent / "data"
 
@@ -38,11 +38,11 @@ LEGACY_PROFILE = ProfileConfig(
     invalid_dir=DATA_DIR / "legacy" / "invalid",
 )
 
-LEVEL1_PROFILE = ProfileConfig(
-    name="level1",
-    model=level1_model,
-    valid_dir=DATA_DIR / "level1" / "valid",
-    invalid_dir=DATA_DIR / "level1" / "invalid",
+MICHI_PROFILE = ProfileConfig(
+    name="michi",
+    model=michi_model,
+    valid_dir=DATA_DIR / "michi" / "valid",
+    invalid_dir=DATA_DIR / "michi" / "invalid",
 )
 
-PROFILES: list[ProfileConfig] = [LEGACY_PROFILE, LEVEL1_PROFILE]
+PROFILES: list[ProfileConfig] = [LEGACY_PROFILE, MICHI_PROFILE]

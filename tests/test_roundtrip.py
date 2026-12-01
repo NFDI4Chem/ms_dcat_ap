@@ -1,6 +1,6 @@
 """Tests for round-tripping schema YAML test data through Python models across profiles.
 
-Reads test data files for each configured profile (legacy, level1), dynamically
+Reads test data files for each configured profile (legacy, michi), dynamically
 instantiates their corresponding Python models, dumps them back to YAML, and
 verifies that the round-tripped content matches the original data.
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tests.profiles import LEGACY_PROFILE, LEVEL1_PROFILE, PROFILES, ProfileConfig
+from tests.profiles import LEGACY_PROFILE, MICHI_PROFILE, PROFILES, ProfileConfig
 
 
 def _resolve_class_name(file_path: Path) -> str:
@@ -70,11 +70,11 @@ def test_pydantic_roundtrip_yaml(profile: ProfileConfig, yaml_file: Path) -> Non
     ), f"Round-trip mismatch for {profile.name}/{yaml_file.name}:\nOriginal: {original_data}\nReloaded: {reloaded_data}"
 
 
-def test_cross_profile_level1_conforms_to_legacy() -> None:
-    """Every valid Level 1 file must also be parseable by the lenient legacy model."""
-    valid_files = LEVEL1_PROFILE.get_valid_files()
+def test_cross_profile_michi_conforms_to_legacy() -> None:
+    """Every valid MIChI file must also be parseable by the lenient legacy model."""
+    valid_files = MICHI_PROFILE.get_valid_files()
     if not valid_files:
-        pytest.skip("No Level 1 valid files present yet.")
+        pytest.skip("No MIChI valid files present yet.")
     for yaml_file in valid_files:
         class_name = _resolve_class_name(yaml_file)
         model_cls = getattr(LEGACY_PROFILE.model, class_name)

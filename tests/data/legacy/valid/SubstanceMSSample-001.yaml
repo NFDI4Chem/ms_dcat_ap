@@ -1,4 +1,4 @@
-# Example: a referenced SubstanceMSSample used by `MSSampleMeasurementDataset-001.yaml`.
+# Example: a referenced SubstanceMSSample used by `MSDataset-001.yaml`.
 #
 # This example describes the rutin sample that is referenced by IRI from the
 # dataset and the mass spectrometry activity.

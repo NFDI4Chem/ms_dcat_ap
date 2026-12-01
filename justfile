@@ -39,7 +39,7 @@ gen_ts_args := env_var_or_default("LINKML_GENERATORS_TYPESCRIPT_ARGS", "")
 src := "src"
 dest := "project"
 pymodel := src / schema_name / "datamodel"
-source_schema_path := source_schema_dir / schema_name + ".yaml"
+source_schema_path := source_schema_dir / schema_name + "_legacy.yaml"
 docdir := "docs/elements"  # Directory for generated documentation
 distrib_schema_path := "docs/schema"  # Directory for publishing schema artifacts
 
@@ -132,17 +132,17 @@ testdoc: gen-doc _serve
 # Generate the Python data models (dataclasses & pydantic)
 gen-python:
   uv run gen-project -d  {{pymodel}} -I python {{source_schema_path}}
-  uv run gen-pydantic {{gen_pydantic_args}} {{source_schema_path}} > {{pymodel}}/{{schema_name}}_pydantic.py
-  uv run gen-pydantic {{gen_pydantic_args}} {{source_schema_dir}}/{{schema_name}}_level1.yaml > {{pymodel}}/{{schema_name}}_level1_pydantic.py
+  uv run gen-pydantic {{gen_pydantic_args}} {{source_schema_path}} > {{pymodel}}/{{schema_name}}_legacy_pydantic.py
+  uv run gen-pydantic {{gen_pydantic_args}} {{source_schema_dir}}/{{schema_name}}_michi.yaml > {{pymodel}}/{{schema_name}}_michi_pydantic.py
 
 # Generate project files including Python data model
 [group('model development')]
 gen-project:
   uv run gen-project {{config_yaml}} -d {{dest}} {{source_schema_path}}
   mkdir -p {{pymodel}}
-  mv {{dest}}/*.py {{pymodel}}/
-  uv run gen-pydantic {{gen_pydantic_args}} {{source_schema_path}} > {{pymodel}}/{{schema_name}}_pydantic.py
-  uv run gen-pydantic {{gen_pydantic_args}} {{source_schema_dir}}/{{schema_name}}_level1.yaml > {{pymodel}}/{{schema_name}}_level1_pydantic.py
+  mv {{dest}}/{{schema_name}}_legacy.py {{pymodel}}/
+  uv run gen-pydantic {{gen_pydantic_args}} {{source_schema_path}} > {{pymodel}}/{{schema_name}}_legacy_pydantic.py
+  uv run gen-pydantic {{gen_pydantic_args}} {{source_schema_dir}}/{{schema_name}}_michi.yaml > {{pymodel}}/{{schema_name}}_michi_pydantic.py
 
   @# Some generators ignore config_yaml or cannot create directories, so we run them separately.
   uv run gen-java {{gen_java_args}} --output-directory {{dest}}/java/ {{source_schema_path}}
@@ -223,7 +223,7 @@ _test-python: gen-python
 
 # Run example tests
 [group('model development')]
-test-examples: test-examples-legacy test-examples-level1
+test-examples: test-examples-legacy test-examples-michi
 
 # Run example tests for legacy profile
 [group('model development')]
@@ -238,25 +238,25 @@ test-examples-legacy: _ensure_examples_output_legacy
     --output-directory examples/output/legacy \
     --schema {{source_schema_path}} > examples/output/legacy/README.md
 
-# Run example tests for level1 profile
+# Run example tests for michi profile
 [group('model development')]
-test-examples-level1: _ensure_examples_output_level1
+test-examples-michi: _ensure_examples_output_michi
   uv run linkml-run-examples \
     --input-formats json \
     --input-formats yaml \
     --output-formats json \
     --output-formats yaml \
-    --counter-example-input-directory tests/data/level1/invalid \
-    --input-directory tests/data/level1/valid \
-    --output-directory examples/output/level1 \
-    --schema {{source_schema_dir}}/{{schema_name}}_level1.yaml > examples/output/level1/README.md
+    --counter-example-input-directory tests/data/michi/invalid \
+    --input-directory tests/data/michi/valid \
+    --output-directory examples/output/michi \
+    --schema {{source_schema_dir}}/{{schema_name}}_michi.yaml > examples/output/michi/README.md
 
 _test-examples: test-examples
 
-# Add the merged model to docs/schema.
+# Publish both profile entry points together with their relative imports.
 _gen-yaml:
-  -mkdir -p {{distrib_schema_path}}
-  uv run gen-yaml {{source_schema_path}} > {{distrib_schema_path}}/{{schema_name}}.yaml
+  mkdir -p {{distrib_schema_path}}
+  cp {{source_schema_dir}}/*.yaml {{distrib_schema_path}}/
 
 # Overridable recipe to add project-specific artifacts to the distribution schema path
 _add-artifacts:
@@ -303,11 +303,11 @@ _ensure_examples_output_legacy:  # Ensure clean examples/output/legacy directory
   -mkdir -p examples/output/legacy
   -rm -rf examples/output/legacy/*
 
-_ensure_examples_output_level1:  # Ensure clean examples/output/level1 directory exists
-  -mkdir -p examples/output/level1
-  -rm -rf examples/output/level1/*
+_ensure_examples_output_michi:  # Ensure clean examples/output/michi directory exists
+  -mkdir -p examples/output/michi
+  -rm -rf examples/output/michi/*
 
-_ensure_examples_output: _ensure_examples_output_legacy _ensure_examples_output_level1
+_ensure_examples_output: _ensure_examples_output_legacy _ensure_examples_output_michi
 
 # ============== Include project-specific recipes ==============
 

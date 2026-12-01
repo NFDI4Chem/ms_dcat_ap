@@ -1,0 +1,14 @@
+id: https://example.org/datasets/river-water
+title:
+  - River water measurements
+description:
+  - Two mass spectrometry measurements of environmental samples.
+conforms_to:
+  - title: MIChI MS Profile
+    description: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi
+was_generated_by:
+  - https://example.org/measurements/upstream
+  - https://example.org/measurements/downstream
+is_about_entity:
+  - https://example.org/environmental-samples/upstream
+  - https://example.org/environmental-samples/downstream

@@ -1,4 +1,4 @@
-# Example: a complete MSSampleMeasurementDataset.
+# Example: a complete MSDataset.
 #
 # Derived from MassBank record MSBNK-IPB_Halle-PB001341
 # (https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-IPB_Halle-PB001341):
@@ -7,7 +7,7 @@
 #
 # All entities derived from this record share the base record URL and are
 # distinguished using hash fragments (#dataset, #activity, #sample):
-#   - MSSampleMeasurementDataset  (...#dataset)
+#   - MSDataset  (...#dataset)
 #     - was_generated_by: MassSpectrometry (...#activity)
 #     - is_about_entity: SubstanceMSSample (...#sample)
 id: https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-IPB_Halle-PB001341#dataset

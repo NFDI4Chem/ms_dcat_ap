@@ -13,27 +13,14 @@ prefixes:
   MS: http://purl.obolibrary.org/obo/MS_
   material_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
   chemical_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-  dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
 
 imports:
+  - https://nfdi-de.github.io/chem-dcat-ap/latest/schema/chem_dcat_ap
   - linkml:types
-  - material_entities_ap
-  - chemical_entities_ap
-  - dcatapplus:latest/schema/dcat_ap_plus
+  - dcatap_plus:latest/schema/dcat_ap_plus
 
 classes:
-  MSSample:
-    abstract: true
-    is_a: MaterialSample
-    description: >
-      Abstract base class for mass spectrometry samples, providing common
-      slots such as solvent and injection volume. Concrete subclasses are
-      SubstanceMSSample (known composition) and MaterialMSSample (unknown
-      composition).
-    slots:
-      - solvent
-      - injection_volume
-
   SubstanceMSSample:
     is_a: MSSample
     mixins:

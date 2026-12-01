@@ -1,0 +1,111 @@
+id: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi
+name: ms-dcat-ap-michi
+title: ms-dcat-ap-michi
+description: |
+  MIChI strict profile for mass spectrometry (MS) DCAT-AP.
+license: MIT
+see_also:
+  - https://NFDI4Chem.github.io/ms-dcat-ap
+default_prefix: ms_dcat_ap
+default_range: string
+
+prefixes:
+  ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
+  ms_dcat_ap_michi: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi/
+  linkml: https://w3id.org/linkml/
+  MS: http://purl.obolibrary.org/obo/MS_
+  material_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  dcat: http://www.w3.org/ns/dcat#
+  CHMO: http://purl.obolibrary.org/obo/CHMO_
+  OBI: http://purl.obolibrary.org/obo/OBI_
+  CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  qudt: http://qudt.org/schema/qudt/
+  unit: http://qudt.org/vocab/unit/
+
+imports:
+  - linkml:types
+  - dcatap_plus:latest/schema/dcat_ap_plus
+  - ms_sample
+  - ms_instrument
+  - ms_measurement
+  - ms_dataset
+
+classes:
+  MSSample:
+    is_a: MaterialSample
+    description: >
+      Strict MIChI mass spectrometry sample requiring solvent and injection volume.
+    slots:
+      - solvent
+      - injection_volume
+    slot_usage:
+      solvent:
+        required: true
+      injection_volume:
+        required: true
+
+  MassSpectrometer:
+    is_a: Device
+    class_uri: CHMO:0000982
+    description: >
+      Strict MIChI mass spectrometer requiring manufacturer, model, analyzer, and ionization.
+    slots:
+      - manufacturer
+      - model
+      - mass_analyzer_type
+      - ionization_type
+      - detector_type
+    slot_usage:
+      manufacturer:
+        multivalued: false
+        required: true
+      model:
+        multivalued: false
+        required: true
+      mass_analyzer_type:
+        multivalued: false
+        required: true
+      ionization_type:
+        multivalued: false
+        required: true
+      detector_type:
+        multivalued: false
+        required: false
+
+
+  MassSpectrometry:
+    is_a: DataGeneratingActivity
+    description: >
+      Strict MIChI mass spectrometry activity requiring mode, polarity, and scan limits.
+    slots:
+      - acquisition_mode
+      - scan_polarity
+      - scan_window_lower_limit
+      - scan_window_upper_limit
+    slot_usage:
+      acquisition_mode:
+        multivalued: false
+        required: true
+      scan_polarity:
+        multivalued: false
+        required: true
+      scan_window_lower_limit:
+        multivalued: false
+        required: true
+      scan_window_upper_limit:
+        multivalued: false
+        required: true
+      carried_out_by:
+        range: MassSpectrometer
+        maximum_cardinality: 1
+        required: true
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      evaluated_entity:
+        range: MaterialSample
+        required: true
+        multivalued: false
+        inlined: false
+        inlined_as_list: false

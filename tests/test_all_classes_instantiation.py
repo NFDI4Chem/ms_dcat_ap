@@ -8,8 +8,8 @@ from __future__ import annotations
 import pytest
 from linkml_runtime.utils.schemaview import SchemaView
 
-import ms_dcat_ap.datamodel.ms_dcat_ap as dataclass_model
-import ms_dcat_ap.datamodel.ms_dcat_ap_pydantic as pydantic_model
+import ms_dcat_ap.datamodel.ms_dcat_ap_legacy as dataclass_model
+import ms_dcat_ap.datamodel.ms_dcat_ap_legacy_pydantic as pydantic_model
 
 
 # ---------------------------------------------------------------------------
@@ -167,8 +167,8 @@ def test_instantiate_mass_spectrometry() -> None:
     assert obj.evaluated_entity == "https://example.org/samples/rutin-sample"
 
 
-def test_instantiate_ms_sample_measurement_dataset() -> None:
-    obj = pydantic_model.MSSampleMeasurementDataset(
+def test_instantiate_ms_dataset() -> None:
+    obj = pydantic_model.MSDataset(
         id="https://example.org/datasets/ds-001",
         title=["MS Sample Measurement Dataset"],
         description=["Dataset produced by MS run."],
@@ -192,7 +192,7 @@ def test_instantiate_ms_sample_measurement_dataset() -> None:
 
 def test_all_schema_classes_are_instantiable() -> None:
     """Ensure every class defined across the ms_dcat_ap modules exists in python models."""
-    sv = SchemaView("src/ms_dcat_ap/schema/ms_dcat_ap.yaml")
+    sv = SchemaView("src/ms_dcat_ap/schema/ms_dcat_ap_legacy.yaml")
 
     # Classes originating from the ms-dcat-ap schema modules
     ms_classes = {
@@ -210,3 +210,17 @@ def test_all_schema_classes_are_instantiable() -> None:
         assert hasattr(dataclass_model, cls_name), (
             f"Class {cls_name} missing from dataclass_model"
         )
+
+
+@pytest.mark.parametrize("profile", ["legacy", "michi"])
+def test_material_sample_references(profile: str) -> None:
+    schema = SchemaView(f"src/ms_dcat_ap/schema/ms_dcat_ap_{profile}.yaml")
+    assert schema.get_class("MSSample").is_a == "MaterialSample"
+    assert not schema.get_class("MSSample").abstract
+    for owner, name in (
+        ("MassSpectrometry", "evaluated_entity"),
+        ("MSDataset", "is_about_entity"),
+    ):
+        slot = schema.induced_slot(name, owner)
+        assert slot.range == "MaterialSample"
+        assert not slot.inlined

@@ -1,4 +1,4 @@
-"""Tests that instantiate an MSSampleMeasurementDataset programmatically.
+"""Tests that instantiate an MSDataset programmatically.
 
 This exercises the generated pydantic data model and serves as a usage
 example for downstream consumers of the schema.
@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pytest
 
-from ms_dcat_ap.datamodel.ms_dcat_ap_pydantic import (
+from ms_dcat_ap.datamodel.ms_dcat_ap_legacy_pydantic import (
     AcquisitionMode,
     DetectorType,
     IonizationType,
@@ -16,7 +16,7 @@ from ms_dcat_ap.datamodel.ms_dcat_ap_pydantic import (
     MassSpectrometer,
     MassSpectrometry,
     Model,
-    MSSampleMeasurementDataset,
+    MSDataset,
     ScanPolarity,
     ScanPolarityEnum,
     ScanWindowLowerLimit,
@@ -69,9 +69,9 @@ def _build_activity() -> MassSpectrometry:
     )
 
 
-def _build_dataset() -> MSSampleMeasurementDataset:
-    """Construct the full MSSampleMeasurementDataset."""
-    return MSSampleMeasurementDataset(
+def _build_dataset() -> MSDataset:
+    """Construct the full MSDataset."""
+    return MSDataset(
         id=DATASET_IRI,
         title=["MS measurement of a 10 uM caffeine standard solution"],
         description=[
@@ -80,8 +80,8 @@ def _build_dataset() -> MSSampleMeasurementDataset:
         ],
         conforms_to=[
             Standard(
-                title="MIChI MS Level 1 Profile",
-                description="https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/level-1",
+                title="MIChI MS Profile",
+                description="https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi",
             )
         ],
         was_generated_by=[ACTIVITY_IRI],
@@ -89,8 +89,8 @@ def _build_dataset() -> MSSampleMeasurementDataset:
     )
 
 
-def test_instantiate_ms_sample_measurement_dataset() -> None:
-    """A fully populated MSSampleMeasurementDataset can be instantiated."""
+def test_instantiate_ms_dataset() -> None:
+    """A fully populated MSDataset can be instantiated."""
     ds = _build_dataset()
 
     # Top-level dataset metadata
@@ -100,10 +100,10 @@ def test_instantiate_ms_sample_measurement_dataset() -> None:
     assert ds.is_about_entity == [SAMPLE_IRI]
     assert ds.conforms_to is not None
     assert len(ds.conforms_to) == 1
-    assert ds.conforms_to[0].title == "MIChI MS Level 1 Profile"
+    assert ds.conforms_to[0].title == "MIChI MS Profile"
     assert (
         ds.conforms_to[0].description
-        == "https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/level-1"
+        == "https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi"
     )
 
     # Provenance: exactly one MassSpectrometry activity IRI
@@ -153,7 +153,7 @@ def test_instantiate_legacy_minimal_dataset() -> None:
         carried_out_by=[INSTRUMENT_IRI],
         evaluated_entity=_sample_ref(),
     )
-    minimal_dataset = MSSampleMeasurementDataset(
+    minimal_dataset = MSDataset(
         id=DATASET_IRI,
         title=["Minimal legacy dataset"],
         description=["Minimal legacy test dataset."],
@@ -184,7 +184,7 @@ def test_missing_required_field_raises() -> None:
     from pydantic import ValidationError
 
     with pytest.raises(ValidationError):
-        MSSampleMeasurementDataset(  # type: ignore[call-arg]
+        MSDataset(  # type: ignore[call-arg]
             id=DATASET_IRI,
             title=["x"],
             description=["y"],
@@ -193,58 +193,58 @@ def test_missing_required_field_raises() -> None:
         )
 
 
-def test_level1_pydantic_model_validates_full_dataset() -> None:
-    """The strict Level 1 Pydantic model successfully validates a complete dataset."""
-    from ms_dcat_ap.datamodel.ms_dcat_ap_level1_pydantic import (
-        AcquisitionMode as L1AcquisitionMode,
-        DetectorType as L1DetectorType,
-        IonizationType as L1IonizationType,
-        Manufacturer as L1Manufacturer,
-        MassAnalyzerType as L1MassAnalyzerType,
-        MassSpectrometer as L1MassSpectrometer,
-        MassSpectrometry as L1MassSpectrometry,
-        Model as L1Model,
-        MSSampleMeasurementDataset as L1MSSampleMeasurementDataset,
-        ScanPolarity as L1ScanPolarity,
-        ScanPolarityEnum as L1ScanPolarityEnum,
-        ScanWindowLowerLimit as L1ScanWindowLowerLimit,
-        ScanWindowUpperLimit as L1ScanWindowUpperLimit,
-        Standard as L1Standard,
+def test_michi_pydantic_model_validates_full_dataset() -> None:
+    """The strict MIChI Pydantic model successfully validates a complete dataset."""
+    from ms_dcat_ap.datamodel.ms_dcat_ap_michi_pydantic import (
+        AcquisitionMode as MichiAcquisitionMode,
+        DetectorType as MichiDetectorType,
+        IonizationType as MichiIonizationType,
+        Manufacturer as MichiManufacturer,
+        MassAnalyzerType as MichiMassAnalyzerType,
+        MassSpectrometer as MichiMassSpectrometer,
+        MassSpectrometry as MichiMassSpectrometry,
+        Model as MichiModel,
+        MSDataset as MichiMSDataset,
+        ScanPolarity as MichiScanPolarity,
+        ScanPolarityEnum as MichiScanPolarityEnum,
+        ScanWindowLowerLimit as MichiScanWindowLowerLimit,
+        ScanWindowUpperLimit as MichiScanWindowUpperLimit,
+        Standard as MichiStandard,
     )
 
-    instrument = L1MassSpectrometer(
+    instrument = MichiMassSpectrometer(
         id=INSTRUMENT_IRI,
-        manufacturer=L1Manufacturer(value="Thermo Fisher Scientific"),
-        model=L1Model(value="Q Exactive"),
-        mass_analyzer_type=L1MassAnalyzerType(value="orbitrap"),
-        ionization_type=L1IonizationType(value="electrospray ionization"),
-        detector_type=L1DetectorType(value="inductive detector"),
+        manufacturer=MichiManufacturer(value="Thermo Fisher Scientific"),
+        model=MichiModel(value="Q Exactive"),
+        mass_analyzer_type=MichiMassAnalyzerType(value="orbitrap"),
+        ionization_type=MichiIonizationType(value="electrospray ionization"),
+        detector_type=MichiDetectorType(value="inductive detector"),
     )
-    activity = L1MassSpectrometry(
+    activity = MichiMassSpectrometry(
         id=ACTIVITY_IRI,
         carried_out_by=[INSTRUMENT_IRI],
         evaluated_entity=_sample_ref(),
-        acquisition_mode=L1AcquisitionMode(value="DDA"),
-        scan_polarity=L1ScanPolarity(value=L1ScanPolarityEnum.positive_scan),
-        scan_window_lower_limit=L1ScanWindowLowerLimit(
+        acquisition_mode=MichiAcquisitionMode(value="DDA"),
+        scan_polarity=MichiScanPolarity(value=MichiScanPolarityEnum.positive_scan),
+        scan_window_lower_limit=MichiScanWindowLowerLimit(
             value=100.0,
             has_quantity_type="qudt:DimensionlessRatio",
             unit="unit:NUM",
         ),
-        scan_window_upper_limit=L1ScanWindowUpperLimit(
+        scan_window_upper_limit=MichiScanWindowUpperLimit(
             value=1500.0,
             has_quantity_type="qudt:DimensionlessRatio",
             unit="unit:NUM",
         ),
     )
-    ds = L1MSSampleMeasurementDataset(
+    ds = MichiMSDataset(
         id=DATASET_IRI,
         title=["MS measurement of a 10 uM caffeine standard solution"],
-        description=["Level 1 dataset description."],
+        description=["MIChI dataset description."],
         conforms_to=[
-            L1Standard(
-                title="MIChI MS Level 1 Profile",
-                description="https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/level-1",
+            MichiStandard(
+                title="MIChI MS Profile",
+                description="https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi",
             )
         ],
         was_generated_by=[ACTIVITY_IRI],
@@ -257,45 +257,45 @@ def test_level1_pydantic_model_validates_full_dataset() -> None:
     assert activity.id == ACTIVITY_IRI
 
 
-def test_level1_pydantic_model_rejects_missing_recommended_fields() -> None:
-    """The strict Level 1 model rejects datasets missing MIChI Level 1 required fields."""
+def test_michi_pydantic_model_rejects_missing_recommended_fields() -> None:
+    """The strict MIChI model rejects datasets missing MIChI required fields."""
     from pydantic import ValidationError
-    from ms_dcat_ap.datamodel.ms_dcat_ap_level1_pydantic import (
-        MassSpectrometer as L1MassSpectrometer,
-        MassSpectrometry as L1MassSpectrometry,
-        Model as L1Model,
+    from ms_dcat_ap.datamodel.ms_dcat_ap_michi_pydantic import (
+        MassSpectrometer as MichiMassSpectrometer,
+        MassSpectrometry as MichiMassSpectrometry,
+        Model as MichiModel,
     )
 
-    # In Level 1, manufacturer, mass_analyzer_type, ionization_type are required on MassSpectrometer
+    # In MIChI, manufacturer, mass_analyzer_type, ionization_type are required on MassSpectrometer
     with pytest.raises(ValidationError):
-        L1MassSpectrometer(
+        MichiMassSpectrometer(
             id=INSTRUMENT_IRI,
-            model=L1Model(value="API QSTAR Pulsar i"),
+            model=MichiModel(value="API QSTAR Pulsar i"),
         )
 
-    # In Level 1, acquisition_mode, scan_polarity, scan limits are required on MassSpectrometry
+    # In MIChI, acquisition_mode, scan_polarity, scan limits are required on MassSpectrometry
     with pytest.raises(ValidationError):
-        L1MassSpectrometry(
+        MichiMassSpectrometry(
             id=ACTIVITY_IRI,
             evaluated_entity=_sample_ref(),
         )
 
 
 def test_yaml_example_dataset_against_both_models() -> None:
-    """Test loading the Rutin YAML example dataset against base and Level 1 models."""
+    """Test loading the Rutin YAML example dataset against base and MIChI models."""
     import yaml
-    from ms_dcat_ap.datamodel.ms_dcat_ap_pydantic import (
-        MSSampleMeasurementDataset as BaseDataset,
+    from ms_dcat_ap.datamodel.ms_dcat_ap_legacy_pydantic import (
+        MSDataset as BaseDataset,
     )
-    from ms_dcat_ap.datamodel.ms_dcat_ap_level1_pydantic import (
-        MSSampleMeasurementDataset as Level1Dataset,
+    from ms_dcat_ap.datamodel.ms_dcat_ap_michi_pydantic import (
+        MSDataset as MichiDataset,
     )
     from tests.profiles import LEGACY_PROFILE
 
-    with open(LEGACY_PROFILE.valid_dir / "MSSampleMeasurementDataset-001.yaml") as f:
+    with open(LEGACY_PROFILE.valid_dir / "MSDataset-001.yaml") as f:
         data_full = yaml.safe_load(f)
 
     # Rutin dataset parses successfully with BOTH models
     assert BaseDataset(**data_full).id == data_full["id"]
-    assert Level1Dataset(**data_full).id == data_full["id"]
+    assert MichiDataset(**data_full).id == data_full["id"]
 

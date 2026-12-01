@@ -2,11 +2,11 @@
 
 # ms-dcat-ap
 
-This is the project description.
+A LinkML profile for mass spectrometry datasets, measurements, instruments and material samples.
 
 ## Documentation Website
 
-[https://meier-rene.github.io/ms-dcat-ap](https://meier-rene.github.io/ms-dcat-ap)
+[Classes, relationships and profile conventions](https://NFDI4Chem.github.io/ms_dcat_ap/)
 
 ## Repository Structure
 

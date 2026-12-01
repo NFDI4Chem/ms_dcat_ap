@@ -1,21 +1,21 @@
-id: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/level-1
-name: ms-dcat-ap-level1
-title: ms-dcat-ap-level1
+id: https://w3id.org/NFDI4Chem/ms-dcat-ap
+name: ms-dcat-ap-legacy
+title: ms-dcat-ap-legacy
 description: |
-  MIChI Level 1 strict profile for mass spectrometry (MS) DCAT-AP.
+  A DCAT-AP profile for mass spectrometry (MS) implementing MIChI recommendations.
 license: MIT
 see_also:
   - https://NFDI4Chem.github.io/ms-dcat-ap
 default_prefix: ms_dcat_ap
 default_range: string
-
 prefixes:
   ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
-  ms_dcat_ap_level1: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/level-1/
   linkml: https://w3id.org/linkml/
   MS: http://purl.obolibrary.org/obo/MS_
   material_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-  dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  chemical_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  #chemdcatap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
   dcat: http://www.w3.org/ns/dcat#
   CHMO: http://purl.obolibrary.org/obo/CHMO_
   OBI: http://purl.obolibrary.org/obo/OBI_
@@ -25,31 +25,29 @@ prefixes:
 
 imports:
   - linkml:types
-  - chem_dcat_ap
-  - material_entities_ap
-  - dcatapplus:latest/schema/dcat_ap_plus
-  - ms_dcat_ap
+  - dcatap_plus:latest/schema/dcat_ap_plus
+  - ms_sample
+  - ms_instrument
+  - ms_measurement
+  - ms_dataset
 
 classes:
   MSSample:
-    abstract: true
     is_a: MaterialSample
     description: >
-      Strict Level 1 mass spectrometry sample requiring solvent and injection volume.
+      A material sample investigated by mass spectrometry, providing common
+      slots such as solvent and injection volume. Concrete subclasses are
+      SubstanceMSSample (known composition) and MaterialMSSample (unknown
+      composition).
     slots:
       - solvent
       - injection_volume
-    slot_usage:
-      solvent:
-        required: true
-      injection_volume:
-        required: true
 
   MassSpectrometer:
     is_a: Device
     class_uri: CHMO:0000982
     description: >
-      Strict Level 1 mass spectrometer requiring manufacturer, model, analyzer, and ionization.
+      A mass spectrometer used for the analysis of samples in mass spectrometry (MS).
     slots:
       - manufacturer
       - model
@@ -59,25 +57,24 @@ classes:
     slot_usage:
       manufacturer:
         multivalued: false
-        required: true
+        recommended: true
       model:
         multivalued: false
-        required: true
+        recommended: true
       mass_analyzer_type:
         multivalued: false
-        required: true
+        recommended: true
       ionization_type:
         multivalued: false
-        required: true
+        recommended: true
       detector_type:
         multivalued: false
         required: false
 
-
   MassSpectrometry:
     is_a: DataGeneratingActivity
     description: >
-      Strict Level 1 mass spectrometry activity requiring mode, polarity, and scan limits.
+      A mass spectrometry (MS) assay for the analysis of samples using a mass spectrometer.
     slots:
       - acquisition_mode
       - scan_polarity
@@ -86,24 +83,25 @@ classes:
     slot_usage:
       acquisition_mode:
         multivalued: false
-        required: true
+        recommended: true
       scan_polarity:
         multivalued: false
-        required: true
+        recommended: true
       scan_window_lower_limit:
         multivalued: false
-        required: true
+        recommended: true
       scan_window_upper_limit:
         multivalued: false
-        required: true
+        recommended: true
       carried_out_by:
         range: MassSpectrometer
-        required: true
+        maximum_cardinality: 1
+        recommended: true
         multivalued: true
         inlined: false
         inlined_as_list: false
       evaluated_entity:
-        range: MSSample
+        range: MaterialSample
         required: true
         multivalued: false
         inlined: false

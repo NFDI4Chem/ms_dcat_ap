@@ -15,50 +15,15 @@ prefixes:
   OBI: http://purl.obolibrary.org/obo/OBI_
   qudt: http://qudt.org/schema/qudt/
   unit: http://qudt.org/vocab/unit/
-  dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
 
 imports:
   - linkml:types
-  - dcatapplus:latest/schema/dcat_ap_plus
+  - dcatap_plus:latest/schema/dcat_ap_plus
   - ms_sample
   - ms_instrument
 
 classes:
-  MassSpectrometry:
-    is_a: DataGeneratingActivity
-    description: >
-      A mass spectrometry (MS) assay for the analysis of samples using a mass spectrometer.
-    slots:
-      - acquisition_mode
-      - scan_polarity
-      - scan_window_lower_limit
-      - scan_window_upper_limit
-    slot_usage:
-      acquisition_mode:
-        multivalued: false
-        recommended: true
-      scan_polarity:
-        multivalued: false
-        recommended: true
-      scan_window_lower_limit:
-        multivalued: false
-        recommended: true
-      scan_window_upper_limit:
-        multivalued: false
-        recommended: true
-      carried_out_by:
-        range: MassSpectrometer
-        recommended: true
-        multivalued: true
-        inlined: false
-        inlined_as_list: false
-      evaluated_entity:
-        range: MSSample
-        required: true
-        multivalued: false
-        inlined: false
-        inlined_as_list: false
-
   AcquisitionMode:
     is_a: QualitativeAttribute
     description: >

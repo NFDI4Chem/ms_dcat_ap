@@ -12,41 +12,13 @@ prefixes:
   linkml: https://w3id.org/linkml/
   MS: http://purl.obolibrary.org/obo/MS_
   CHMO: http://purl.obolibrary.org/obo/CHMO_
-  dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
 
 imports:
   - linkml:types
-  - dcatapplus:latest/schema/dcat_ap_plus
+  - dcatap_plus:latest/schema/dcat_ap_plus
 
 classes:
-  MassSpectrometer:
-    is_a: Device
-    class_uri: CHMO:0000982
-    description: >
-      A mass spectrometer used for the analysis of samples in mass spectrometry (MS).
-    slots:
-      - manufacturer
-      - model
-      - mass_analyzer_type
-      - ionization_type
-      - detector_type
-    slot_usage:
-      manufacturer:
-        multivalued: false
-        recommended: true
-      model:
-        multivalued: false
-        recommended: true
-      mass_analyzer_type:
-        multivalued: false
-        recommended: true
-      ionization_type:
-        multivalued: false
-        recommended: true
-      detector_type:
-        multivalued: false
-        required: false
-
   Manufacturer:
     is_a: QualitativeAttribute
     description: A manufacturer that produces MS instruments and/or their parts

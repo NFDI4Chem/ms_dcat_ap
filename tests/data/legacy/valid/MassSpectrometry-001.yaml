@@ -1,4 +1,4 @@
-# Example: a standalone MassSpectrometry activity used by `MSSampleMeasurementDataset-001.yaml`.
+# Example: a standalone MassSpectrometry activity used by `MSDataset-001.yaml`.
 #
 # Derived from MassBank record MSBNK-IPB_Halle-PB001341.
 id: https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-IPB_Halle-PB001341#activity
