@@ -10,10 +10,11 @@ default_range: string
 prefixes:
   ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
   dcat: http://www.w3.org/ns/dcat#
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
 
 imports:
+  - dcatap_plus:latest/schema/dcat_ap_plus
   - ms_sample
-  - ms_measurement
 
 classes:
   MSDataset:

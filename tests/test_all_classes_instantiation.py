@@ -224,3 +224,11 @@ def test_material_sample_references(profile: str) -> None:
         slot = schema.induced_slot(name, owner)
         assert slot.range == "MaterialSample"
         assert not slot.inlined
+
+
+@pytest.mark.parametrize("profile", ["legacy", "michi"])
+def test_sample_metadata_requiredness(profile: str) -> None:
+    schema = SchemaView(f"src/ms_dcat_ap/schema/ms_dcat_ap_{profile}.yaml")
+    for cls in ("MSSample", "SubstanceMSSample", "MaterialMSSample"):
+        for name in ("solvent", "injection_volume"):
+            assert bool(schema.induced_slot(name, cls).required) == (profile == "michi")

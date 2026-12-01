@@ -8,15 +8,29 @@ This project implements a domain-specific DCAT-AP profile for mass spectrometry 
 
 ## Architecture & Schema Design
 
-### Modular Schema Architecture (`src/ms_dcat_ap/schema/`)
-- **Topic-based Modularization:** To keep the schema clean and maintainable, classes, enums, and related slots are organized modularly into separate YAML files by topic or domain concept.
-- **Profile entry points:** `ms_dcat_ap_legacy.yaml` and `ms_dcat_ap_michi.yaml` import the shared domain modules and define profile-specific constraints.
-- **External imports:** Prefer direct, prefixed URL imports where LinkML can resolve them (for example, `dcatap_plus:latest/schema/dcat_ap_plus`). Keep `chemical_entities_ap.yaml`, `material_entities_ap.yaml`, and `chemical_reaction_ap.yaml` as forwarding schemas: they resolve bare module imports made by ChemDCAT-AP schemas to the corresponding published upstream schemas. Do not remove these unless the upstream imports or the import-resolution setup changes.
+### Schema Modules and Imports
 
-### Two Profiles: Legacy and MIChI
-- **`ms_dcat_ap_legacy.yaml`** is the lenient profile for compatibility with existing datasets.
-- **`ms_dcat_ap_michi.yaml`** is the stricter profile and requires the applicable MIChI fields.
-- Both profiles share the topic modules. Where a class needs different constraints in each profile, define its profile-specific version in the entry point; keep common definitions and slots in the relevant topic module.
+- Name topic modules for the concepts they group. `ms_dataset.yaml` defines `MSDataset`. `ms_measurement.yaml` groups acquisition parameters, `ms_instrument.yaml` groups instrument attributes, and `ms_sample.yaml` defines `MSSample` and its two subtypes.
+- The profile entry points contain schema metadata and imports. Shared definitions live in the topic modules. Each `ms_<topic>_<profile>.yaml` module adds the corresponding profile-specific definitions. Import one variant of each topic per profile so LinkML sees one definition per class and slot.
+- Reuse the published ChemDCAT-AP and DCAT-AP+ schemas through their `latest` aliases. The MS sample module imports ChemDCAT-AP. Keep `chemical_entities_ap.yaml`, `material_entities_ap.yaml`, and `chemical_reaction_ap.yaml` as import-only forwarders for tools that resolve upstream bare imports from the local schema directory. Use the same alias for the entry point and the forwarders.
+
+### Profiles and MIChI Scope
+
+- `legacy` uses `ms_dcat_ap_legacy.yaml` for historical datasets with sparse metadata. Use the MassBank record `MSBNK-IPB_Halle-PB001341` as a reference for the lower end of metadata availability. Leave unknown values absent where the profile permits.
+- `michi` uses `ms_dcat_ap_michi.yaml` and targets full coverage of the agreed workbook scope, including mandatory, recommended, and optional fields. Require mandatory fields where they apply. ESI-specific requirements apply to ESI measurements.
+- The initial workbook scope is the **General - post workshop (V0)** and **done-ESI** sheets of `Liquid MS MIChI.xlsx`. Workbook reporting levels classify individual fields. The current schema is a work in progress toward this coverage.
+- Use the same meanings, slot shapes, and relationship targets in both profiles. Define shared slots in the relevant topic module when their constraints are identical, and apply stricter MIChI requirements in the corresponding MIChI topic variant. Every valid MIChI example must also validate under legacy.
+
+### Core Classes and Relationships
+
+| Class | Meaning and relationships |
+| --- | --- |
+| `MSDataset` | A `Dataset` with one or more `MassSpectrometry` activities linked by required `was_generated_by`. Recommended `is_about_entity` can reference multiple `MaterialSample` instances. |
+| `MassSpectrometry` | One acquisition as a `DataGeneratingActivity`. Required `evaluated_entity` identifies the measured `MaterialSample`. `carried_out_by` links to at most one `MassSpectrometer`, required under MIChI. A measurement can produce many spectra. Model metadata at measurement level. |
+| `MassSpectrometer` | A concrete `Device` that can be used by multiple measurements. |
+| `MSSample` | A concrete `MaterialSample` subtype for MS-specific sample metadata. Both sample relationships also accept identifiers for externally defined `MaterialSample` subtypes such as `EnvironmentalSample`. |
+
+A mixture is a new sample with its own identifier. Its preparation and provenance belong to the relevant sample schema. A dataset with different samples can link to their respective measurements and refer to the samples themselves.
 
 ### Generated Artifacts
 - **Python Data Models (`src/ms_dcat_ap/datamodel/`):** Generated legacy dataclass and Pydantic models, plus the MIChI Pydantic model.
@@ -57,18 +71,10 @@ This project implements a domain-specific DCAT-AP profile for mass spectrometry 
 
 - **Naming Conventions:**
   - **Schema Names (`name:` and `title:` in YAML):** Use `kebab-case` (e.g., `ms-dcat-ap-legacy`, `ms-dataset`, `ms-sample`, `ms-instrument`, `ms-measurement`, `ms-dcat-ap-michi`).
-  - **Schema Files on Disk:** Use `snake_case` and name focused modules for their domain concept (e.g., `ms_dcat_ap_legacy.yaml`, `ms_sample_measurement_dataset.yaml`, `ms_sample.yaml`, `ms_instrument.yaml`, `ms_measurement.yaml`, `ms_dcat_ap_michi.yaml`).
-  - **Classes:** Use `CamelCase` / `PascalCase` (e.g., `MSSampleMeasurementDataset`, `MassSpectrometer`, `SubstanceMSSample`).
-  - **Slots & Attributes:** Use `snake_case` (e.g., `was_generated_by`, `is_about_entity`, `scan_polarity`, `mass_analyzer_type`).
-  - **Enums & Permissible Values:** Enum classes in `CamelCase` ending with `Enum` (e.g., `ScanPolarityEnum`); permissible values in `snake_case` (e.g., `positive_scan`, `negative_scan`).
-- **Modularity & Single Responsibility:**
-  - Keep domain concepts modular. When adding or refactoring classes and slots, organize them by topic in modular schema files rather than monolithic definitions.
-- **Profile Consistency & DCAT-AP+ Alignment:**
-  - Dataset classes should inherit from `Dataset` (`dcat:Dataset`) where appropriate.
-  - For `MSSampleMeasurementDataset`, `was_generated_by` links to `MassSpectrometry` and is required; `is_about_entity` links to `MSSample` and is recommended in the legacy profile.
-  - Whenever slots or classes are introduced or updated:
-    - Define shared slots and baseline constraints in the relevant topic file; preserve legacy compatibility.
-    - Apply stricter MIChI constraints in `ms_dcat_ap_michi.yaml` using `slot_usage` where the profile requires them.
+  - **Schema files:** Use `snake_case` and name modules for their domain concept, for example `ms_dataset.yaml` and `ms_measurement.yaml`.
+  - **Classes:** Use PascalCase, for example `MSDataset`, `MassSpectrometry`, `MSSample`, and `MassSpectrometer`.
+  - **Slots and attributes:** Use `snake_case`, for example `was_generated_by` and `scan_polarity`.
+  - **Enums and permissible values:** Use PascalCase ending in `Enum` for enum names, for example `ScanPolarityEnum`. Use `snake_case` for permissible values, for example `positive_scan`.
 - **Generated Artifacts:**
   - Treat schema YAML in `src/ms_dcat_ap/schema/` as the source for model definitions. Do not manually edit generated files in `src/ms_dcat_ap/datamodel/` or `project/`; regenerate them instead.
   - When changing schemas, update relevant examples/tests and run `just gen-project` and `just test`.
@@ -80,9 +86,9 @@ This project implements a domain-specific DCAT-AP profile for mass spectrometry 
     - `tests/data/legacy/valid/` & `tests/data/legacy/invalid/`: Examples and counter-examples for `ms_dcat_ap_legacy.yaml`.
     - `tests/data/michi/valid/` & `tests/data/michi/invalid/`: Examples and counter-examples for `ms_dcat_ap_michi.yaml`.
   - **File naming convention:**
-    - All example files must follow `ClassName-###.yaml` (e.g., `MSSampleMeasurementDataset-001.yaml`), where `ClassName` matches a schema class (required by `linkml-run-examples`).
+    - All example files must follow `ClassName-###.yaml` (e.g., `MSDataset-001.yaml`), where `ClassName` matches a schema class (required by `linkml-run-examples`).
   - **Test configuration (`tests/profiles.py`):**
     - Use `tests/profiles.py` (`LEGACY_PROFILE`, `MICHI_PROFILE`, `PROFILES`) as the single source of truth for profile models, data paths, and file discovery in unit tests.
   - **Cross-profile validation:**
-    - Every valid MIChI example should also parse under the legacy model.
+    - Every valid MIChI example must also parse under the legacy model.
     - Tests should cover both models, including MIChI rejecting data that omits its required fields while legacy remains permissive.

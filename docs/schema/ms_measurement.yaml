@@ -11,17 +11,11 @@ prefixes:
   ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
   linkml: https://w3id.org/linkml/
   MS: http://purl.obolibrary.org/obo/MS_
-  CHMO: http://purl.obolibrary.org/obo/CHMO_
-  OBI: http://purl.obolibrary.org/obo/OBI_
-  qudt: http://qudt.org/schema/qudt/
-  unit: http://qudt.org/vocab/unit/
   dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
 
 imports:
   - linkml:types
   - dcatap_plus:latest/schema/dcat_ap_plus
-  - ms_sample
-  - ms_instrument
 
 classes:
   AcquisitionMode:

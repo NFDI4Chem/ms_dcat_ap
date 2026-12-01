@@ -1,14 +1,15 @@
-id: https://example.org/datasets/river-water
+# The dataset groups two measurements and references their separate MaterialSample records.
+id: https://example.org/datasets/plant-treatment
 title:
-  - River water measurements
+  - Mass spectrometry of treatment and control plant samples
 description:
-  - Two mass spectrometry measurements of environmental samples.
+  - Mass spectrometry data from a plant sample in the treatment group and a plant sample in the control group.
 conforms_to:
   - title: MIChI MS Profile
     description: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi
 was_generated_by:
-  - https://example.org/measurements/upstream
-  - https://example.org/measurements/downstream
+  - https://example.org/measurements/plant-treatment
+  - https://example.org/measurements/plant-control
 is_about_entity:
-  - https://example.org/environmental-samples/upstream
-  - https://example.org/environmental-samples/downstream
+  - https://example.org/samples/plant-treatment
+  - https://example.org/samples/plant-control

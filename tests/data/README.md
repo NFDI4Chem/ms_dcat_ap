@@ -1,4 +1,4 @@
-# Example data for ms_dcat_ap and ms_dcat_ap_michi
+# Example data for the legacy and MIChI profiles
 
 This folder contains example data for testing and demonstrating the datamodels,
 separated by profile:
@@ -10,8 +10,8 @@ separated by profile:
 - `legacy/invalid/`: Counter-examples violating base profile schema rules.
 
 ### 2. `michi/` (Strict Profile `ms_dcat_ap_michi.yaml`)
-- `michi/valid/`: Example data strictly conforming to MIChI requirements.
-- `michi/invalid/`: Counter-examples violating strict MIChI rules (e.g. missing required experimental/instrument metadata).
+- `michi/valid/`: Examples that validate against the current MIChI schema. They must also validate against the legacy schema.
+- `michi/invalid/`: Counter-examples violating MIChI profile rules (e.g. missing required experimental/instrument metadata).
 
 ## Filename Conventions
 The filenames of all example data must conform to the scheme `ClassName-###.yaml`

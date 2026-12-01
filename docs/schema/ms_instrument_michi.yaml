@@ -1,0 +1,41 @@
+id: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi/instrument
+name: ms-instrument-michi
+title: ms-instrument-michi
+description: Instrument definitions for the michi profile.
+license: MIT
+default_prefix: ms_dcat_ap
+
+prefixes:
+  ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
+  CHMO: http://purl.obolibrary.org/obo/CHMO_
+
+imports:
+  - ms_instrument
+
+classes:
+  MassSpectrometer:
+    is_a: Device
+    class_uri: CHMO:0000982
+    description: >
+      Strict MIChI mass spectrometer requiring manufacturer, model, analyzer, and ionization.
+    slots:
+      - manufacturer
+      - model
+      - mass_analyzer_type
+      - ionization_type
+      - detector_type
+    slot_usage:
+      manufacturer:
+        multivalued: false
+        required: true
+      model:
+        multivalued: false
+        required: true
+      mass_analyzer_type:
+        multivalued: false
+        required: true
+      ionization_type:
+        multivalued: false
+        required: true
+      detector_type:
+        multivalued: false

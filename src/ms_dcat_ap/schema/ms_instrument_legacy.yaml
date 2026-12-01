@@ -1,0 +1,37 @@
+id: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/legacy/instrument
+name: ms-instrument-legacy
+title: ms-instrument-legacy
+description: Instrument definitions for the legacy profile.
+license: MIT
+default_prefix: ms_dcat_ap
+
+prefixes:
+  ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
+  CHMO: http://purl.obolibrary.org/obo/CHMO_
+
+imports:
+  - ms_instrument
+
+classes:
+  MassSpectrometer:
+    is_a: Device
+    class_uri: CHMO:0000982
+    description: >
+      A mass spectrometer used for the analysis of samples in mass spectrometry (MS).
+    slots:
+      - manufacturer
+      - model
+      - mass_analyzer_type
+      - ionization_type
+      - detector_type
+    slot_usage:
+      manufacturer:
+        multivalued: false
+      model:
+        multivalued: false
+      mass_analyzer_type:
+        multivalued: false
+      ionization_type:
+        multivalued: false
+      detector_type:
+        multivalued: false

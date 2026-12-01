@@ -1,4 +1,4 @@
-# Example: a complete MSDataset.
+# Example: an MSDataset derived from a legacy MassBank record.
 #
 # Derived from MassBank record MSBNK-IPB_Halle-PB001341
 # (https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-IPB_Halle-PB001341):
