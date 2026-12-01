@@ -670,63 +670,18 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SubstanceSampleCharacterizationDataset/">SubstanceSampleCharacterizationDataset</a></td>
-<td>A Dataset about a SubstanceSample that was produced by a SubstanceSampleCharacterization activity. This is a coarse-grained convenience shape that conflates measurement and analysis into a single data-generating activity. Domain-specific sub-profiles that need to distinguish raw measurement from post-processing or structure assignment should define their own Dataset subclasses, potentially using the DCAT-AP+ DataAnalysis/AnalysisDataset chain instead of reusing this class.</td>
+<td><a href="../MSSample/">MSSample</a></td>
+<td>A material sample investigated by mass spectrometry, providing common slots such as solvent and injection volume. Concrete subclasses are SubstanceMSSample (known composition) and MaterialMSSample (unknown composition).</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../ReactionMonitoringDataset/">ReactionMonitoringDataset</a></td>
-<td>A Dataset about a ChemicalReaction that was produced by a ReactionMonitoring activity. This is a coarse-grained convenience shape that conflates experimental documentation and analysis into a single data-generating activity. Domain-specific sub-profiles that need to distinguish reaction monitoring from subsequent data evaluation should define their own Dataset subclasses, potentially using the DCAT-AP+ DataAnalysis/AnalysisDataset chain instead of reusing this class.</td>
+<td><a href="../MassSpectrometer/">MassSpectrometer</a></td>
+<td>A mass spectrometer used for the analysis of samples in mass spectrometry (MS).</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../SubstanceSampleCharacterization/">SubstanceSampleCharacterization</a></td>
-<td>A DataGeneratingActivity that produces data about a SubstanceSample, such as a spectroscopic measurement, a physical property determination, or a combined measurement-and-analysis workflow. This is a coarse-grained convenience shape that does not distinguish between raw data acquisition and subsequent data processing or analysis. Domain-specific sub-profiles that need this distinction should define their own DataGeneratingActivity subclasses and use the DCAT-AP+ DataAnalysis chain to separate raw measurement from derived results.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../ReactionMonitoring/">ReactionMonitoring</a></td>
-<td>A DataGeneratingActivity that produces data about a ChemicalReaction, such as reaction monitoring, experimental documentation, or a combined recording-and-evaluation workflow. This is a coarse-grained convenience shape that does not distinguish between raw experimental recording and subsequent data evaluation. Domain-specific sub-profiles that need this distinction should define their own DataGeneratingActivity subclasses and use the DCAT-AP+ DataAnalysis chain to separate raw data from derived results.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Laboratory/">Laboratory</a></td>
-<td>A facility that provides controlled conditions in which scientific or technological research, experiments, and measurement may be performed.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../MaterialEntity/">MaterialEntity</a></td>
-<td>A material is an Entity that has some portion of matter as proper part.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../MaterialSample/">MaterialSample</a></td>
-<td>A Sample that was derived from a previous MaterialSample or some other kind of MaterialEntity.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Temperature/">Temperature</a></td>
-<td>A physical quantity that quantitatively expresses the attribute of hotness or coldness.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Mass/">Mass</a></td>
-<td>The strength of a body's gravitational attraction to other bodies.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Volume/">Volume</a></td>
-<td>A measure of regions in three-dimensional space.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Density/">Density</a></td>
-<td>A measure of the mass per unit volume of a substance.</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../Pressure/">Pressure</a></td>
-<td></td>
+<td><a href="../MassSpectrometry/">MassSpectrometry</a></td>
+<td>A mass spectrometry (MS) assay for the analysis of samples using a mass spectrometer.</td>
 <td>no</td>
 </tr>
 <tr>
@@ -770,11 +725,6 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../MSSample/">MSSample</a></td>
-<td>Abstract base class for mass spectrometry samples, providing common slots such as solvent and injection volume. Concrete subclasses are SubstanceMSSample (known composition) and MaterialMSSample (unknown composition).</td>
-<td>no</td>
-</tr>
-<tr>
 <td><a href="../SubstanceMSSample/">SubstanceMSSample</a></td>
 <td>A mass spectrometry sample of known composition (substance) prepared for and investigated by Mass Spectrometry (MS).</td>
 <td>no</td>
@@ -782,11 +732,6 @@
 <tr>
 <td><a href="../MaterialMSSample/">MaterialMSSample</a></td>
 <td>A mass spectrometry sample of unknown composition (material) prepared for and investigated by Mass Spectrometry (MS).</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../MassSpectrometer/">MassSpectrometer</a></td>
-<td>A mass spectrometer used for the analysis of samples in mass spectrometry (MS).</td>
 <td>no</td>
 </tr>
 <tr>
@@ -812,11 +757,6 @@
 <tr>
 <td><a href="../DetectorType/">DetectorType</a></td>
 <td>Type of detector used in a mass spectrometer (e.g. electron multiplier, microchannel plate).</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../MassSpectrometry/">MassSpectrometry</a></td>
-<td>A mass spectrometry (MS) assay for the analysis of samples using a mass spectrometer.</td>
 <td>no</td>
 </tr>
 <tr>
@@ -905,6 +845,41 @@
 <td>no</td>
 </tr>
 <tr>
+<td><a href="../MaterialEntity/">MaterialEntity</a></td>
+<td>A material is an Entity that has some portion of matter as proper part.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MaterialSample/">MaterialSample</a></td>
+<td>A Sample that was derived from a previous MaterialSample or some other kind of MaterialEntity.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Temperature/">Temperature</a></td>
+<td>A physical quantity that quantitatively expresses the attribute of hotness or coldness.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Mass/">Mass</a></td>
+<td>The strength of a body's gravitational attraction to other bodies.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Volume/">Volume</a></td>
+<td>A measure of regions in three-dimensional space.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Density/">Density</a></td>
+<td>A measure of the mass per unit volume of a substance.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Pressure/">Pressure</a></td>
+<td></td>
+<td>no</td>
+</tr>
+<tr>
 <td><a href="../ChemicalReaction/">ChemicalReaction</a></td>
 <td>A process that leads to the transformation of one set of chemical substances to another and that is the subject matter of a DataGeneratingActivity.</td>
 <td>no</td>
@@ -955,8 +930,33 @@
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../MSSampleMeasurementDataset/">MSSampleMeasurementDataset</a></td>
-<td>A dataset that is the result of a measurement of a MSSample using a MassSpectrometer.</td>
+<td><a href="../SubstanceSampleCharacterizationDataset/">SubstanceSampleCharacterizationDataset</a></td>
+<td>A Dataset about a SubstanceSample that was produced by a SubstanceSampleCharacterization activity. This is a coarse-grained convenience shape that conflates measurement and analysis into a single data-generating activity. Domain-specific sub-profiles that need to distinguish raw measurement from post-processing or structure assignment should define their own Dataset subclasses, potentially using the DCAT-AP+ DataAnalysis/AnalysisDataset chain instead of reusing this class.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ReactionMonitoringDataset/">ReactionMonitoringDataset</a></td>
+<td>A Dataset about a ChemicalReaction that was produced by a ReactionMonitoring activity. This is a coarse-grained convenience shape that conflates experimental documentation and analysis into a single data-generating activity. Domain-specific sub-profiles that need to distinguish reaction monitoring from subsequent data evaluation should define their own Dataset subclasses, potentially using the DCAT-AP+ DataAnalysis/AnalysisDataset chain instead of reusing this class.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../SubstanceSampleCharacterization/">SubstanceSampleCharacterization</a></td>
+<td>A DataGeneratingActivity that produces data about a SubstanceSample, such as a spectroscopic measurement, a physical property determination, or a combined measurement-and-analysis workflow. This is a coarse-grained convenience shape that does not distinguish between raw data acquisition and subsequent data processing or analysis. Domain-specific sub-profiles that need this distinction should define their own DataGeneratingActivity subclasses and use the DCAT-AP+ DataAnalysis chain to separate raw measurement from derived results.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../ReactionMonitoring/">ReactionMonitoring</a></td>
+<td>A DataGeneratingActivity that produces data about a ChemicalReaction, such as reaction monitoring, experimental documentation, or a combined recording-and-evaluation workflow. This is a coarse-grained convenience shape that does not distinguish between raw experimental recording and subsequent data evaluation. Domain-specific sub-profiles that need this distinction should define their own DataGeneratingActivity subclasses and use the DCAT-AP+ DataAnalysis chain to separate raw data from derived results.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../Laboratory/">Laboratory</a></td>
+<td>A facility that provides controlled conditions in which scientific or technological research, experiments, and measurement may be performed.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MSDataset/">MSDataset</a></td>
+<td>A dataset generated by one or more mass spectrometry measurements of material samples.</td>
 <td>no</td>
 </tr>
 </tbody>

@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ms-dcat-ap" class="md-skip">
+        <a href="#mass-spectrometry-data-model" class="md-skip">
           Skip to content
         </a>
       
@@ -275,6 +275,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="." class="md-nav__link md-nav__link--active">
         
   
@@ -291,6 +309,36 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#profiles-and-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profiles and naming
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -370,6 +418,25 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#profiles-and-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profiles and naming
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -389,11 +456,45 @@
   
 
 
-<h1 id="ms-dcat-ap">ms-dcat-ap</h1>
-<p>This is the project description.</p>
-<ul>
-<li>Auto-generated <a href="elements/">schema documentation</a></li>
-</ul>
+<h1 id="mass-spectrometry-data-model">Mass spectrometry data model</h1>
+<p>An <a href="elements/MSDataset/">MSDataset</a> collects data from one or more measurements. Each <a href="elements/MassSpectrometry/">MassSpectrometry</a> instance represents one acquisition on a <a href="elements/MassSpectrometer/">MassSpectrometer</a>. A measurement can produce many spectra. Repeated measurements of the same sample have separate identifiers.</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>Relationship</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSDataset</td>
+<td><code>was_generated_by</code></td>
+<td>One or more MassSpectrometry activities</td>
+</tr>
+<tr>
+<td>MassSpectrometry</td>
+<td><code>carried_out_by</code></td>
+<td>The MassSpectrometer used for this measurement</td>
+</tr>
+<tr>
+<td>MassSpectrometry</td>
+<td><code>evaluated_entity</code></td>
+<td>The MaterialSample examined in this measurement</td>
+</tr>
+<tr>
+<td>MSDataset</td>
+<td><code>is_about_entity</code></td>
+<td>The MaterialSample or samples described by the dataset</td>
+</tr>
+</tbody>
+</table>
+<p>Use sample identifiers in both sample relationships. <a href="elements/MSSample/">MSSample</a> specializes MaterialSample with MS sample metadata. An external profile can supply another MaterialSample subtype, such as EnvironmentalSample. A mixture has its own sample identifier. Its preparation history belongs to the sample schema.</p>
+<h2 id="profiles-and-naming">Profiles and naming</h2>
+<p>Use <a href="schema/ms_dcat_ap_legacy.yaml">legacy</a> for historical records with limited metadata and <a href="schema/ms_dcat_ap_michi.yaml">michi</a> for current records with stricter requirements. Both profiles use the same classes and relationships. MIChI reporting levels describe individual fields.</p>
+<p>Class names use PascalCase, slots and YAML filenames use snake_case, and schema names and titles use kebab-case. Example filenames follow <code>ClassName-###.yaml</code>, for example <code>MSDataset-001.yaml</code>.</p>
+<p>Both profiles resolve ChemDCAT-AP through its <code>latest</code> alias in the MS sample module. Schema generation and validation need access to the published imports. When upstream changes the alias, both profiles use the newly selected version. <a href="https://nfdi-de.github.io/chem-dcat-ap/latest/">ChemDCAT-AP documentation</a></p>
+<p><a href="elements/">Browse the schema reference</a></p>
 
 
 

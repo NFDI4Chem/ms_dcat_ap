@@ -273,11 +273,11 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://NFDI4Chem.github.io/ms_dcat_ap/elements/MSSample/</loc>
+         <loc>https://NFDI4Chem.github.io/ms_dcat_ap/elements/MSDataset/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://NFDI4Chem.github.io/ms_dcat_ap/elements/MSSampleMeasurementDataset/</loc>
+         <loc>https://NFDI4Chem.github.io/ms_dcat_ap/elements/MSSample/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -909,7 +909,7 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://NFDI4Chem.github.io/ms_dcat_ap/elements/ms-dcat-ap/</loc>
+         <loc>https://NFDI4Chem.github.io/ms_dcat_ap/elements/ms-dcat-ap-legacy/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
