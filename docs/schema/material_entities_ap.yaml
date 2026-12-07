@@ -1,5 +1,0 @@
-# Forward the bare import used by ChemDCAT-AP for LinkML SchemaLoader.
-id: https://w3id.org/NFDI4Chem/ms-dcat-ap/imports/material_entities_ap
-name: import-material-entities-ap
-imports:
-  - https://nfdi-de.github.io/chem-dcat-ap/latest/schema/material_entities_ap

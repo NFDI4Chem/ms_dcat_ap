@@ -37,7 +37,7 @@ A mixture is a new sample with its own identifier. Its preparation and provenanc
 - **Project Artifacts (`project/`):**
   - Generated Java, TypeScript, OWL, and JSON-Schema definitions. **Never edit manually; always regenerate!**
 - **Documentation (`docs/`):**
-  - Schema documentation is generated into `docs/elements/` and built via MkDocs. The published YAML files in `docs/schema/` preserve the source directory layout.
+  - Schema documentation is generated into `docs/elements/` and built via MkDocs. `just gen-doc` copies the YAML files into the Git-ignored `docs/schema/` directory and preserves the source directory layout.
 
 ---
 
