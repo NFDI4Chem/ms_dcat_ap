@@ -378,6 +378,60 @@
   
   
     <li class="md-nav__item">
+      <a href="class_relationships/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Class Relationships
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="michi_mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MIChI Mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="about/" class="md-nav__link">
         
   
@@ -457,7 +511,7 @@
 
 
 <h1 id="mass-spectrometry-data-model">Mass spectrometry data model</h1>
-<p>An <a href="elements/MSDataset/">MSDataset</a> collects data from one or more measurements. Each <a href="elements/MassSpectrometry/">MassSpectrometry</a> instance represents one acquisition on a <a href="elements/MassSpectrometer/">MassSpectrometer</a>. A measurement can produce many spectra. Repeated measurements of the same sample have separate identifiers.</p>
+<p>An <a href="elements/MSDataset/">MSDataset</a> collects data from one or more measurements. Each <a href="elements/MassSpectrometry/">MassSpectrometry</a> instance represents one acquisition on a <a href="elements/MassSpectrometer/">MassSpectrometer</a>. A measurement can produce many spectra. The schema describes metadata at the measurement level. Repeated measurements of the same sample have separate identifiers.</p>
 <table>
 <thead>
 <tr>
@@ -475,7 +529,7 @@
 <tr>
 <td>MassSpectrometry</td>
 <td><code>carried_out_by</code></td>
-<td>The MassSpectrometer used for this measurement</td>
+<td>At most one MassSpectrometer, required in the MIChI profile</td>
 </tr>
 <tr>
 <td>MassSpectrometry</td>
@@ -491,8 +545,8 @@
 </table>
 <p>Use sample identifiers in both sample relationships. <a href="elements/MSSample/">MSSample</a> specializes MaterialSample with MS sample metadata. An external profile can supply another MaterialSample subtype, such as EnvironmentalSample. A mixture has its own sample identifier. Its preparation history belongs to the sample schema.</p>
 <h2 id="profiles-and-naming">Profiles and naming</h2>
-<p>Use <a href="schema/ms_dcat_ap_legacy.yaml">legacy</a> for historical records with limited metadata and <a href="schema/ms_dcat_ap_michi.yaml">michi</a> for current records with stricter requirements. Both profiles use the same classes and relationships. MIChI reporting levels describe individual fields.</p>
-<p>Class names use PascalCase, slots and YAML filenames use snake_case, and schema names and titles use kebab-case. Example filenames follow <code>ClassName-###.yaml</code>, for example <code>MSDataset-001.yaml</code>.</p>
+<p>Use <a href="schema/ms_dcat_ap_legacy.yaml">legacy</a> for historical records with limited metadata and <a href="schema/ms_dcat_ap_michi.yaml">michi</a> for current records with stricter requirements. Both profiles use the same classes and relationships. The initial MIChI scope is the <strong>General - post workshop (V0)</strong> and <strong>done-ESI</strong> sheets of the Liquid MS MIChI workbook. The MIChI profile is under development. It targets coverage of mandatory, recommended, and optional fields from these sheets, with ESI requirements applying to ESI measurements. The workbook reporting levels describe individual fields.</p>
+<p>Class names use PascalCase, slots and YAML filenames use snake_case, and schema names and titles use kebab-case. Shared topic modules live in <code>common/</code>, for example <code>common/ms_measurement.yaml</code> for acquisition parameters. The schema entry points at the root import variants from <code>profiles/</code>. Variants with the suffixes <code>_legacy</code> and <code>_michi</code> define the fields and classes whose constraints differ by profile. The downloadable schemas use the same directory layout. Example filenames follow <code>ClassName-###.yaml</code>, for example <code>MSDataset-001.yaml</code>.</p>
 <p>Both profiles resolve ChemDCAT-AP through its <code>latest</code> alias in the MS sample module. Schema generation and validation need access to the published imports. When upstream changes the alias, both profiles use the newly selected version. <a href="https://nfdi-de.github.io/chem-dcat-ap/latest/">ChemDCAT-AP documentation</a></p>
 <p><a href="elements/">Browse the schema reference</a></p>
 

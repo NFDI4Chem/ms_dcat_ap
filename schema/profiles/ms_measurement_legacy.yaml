@@ -1,0 +1,47 @@
+id: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/legacy/measurement
+name: ms-measurement-legacy
+title: ms-measurement-legacy
+description: Measurement definitions for the legacy profile.
+license: MIT
+default_prefix: ms_dcat_ap
+
+prefixes:
+  ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
+
+imports:
+  - ../common/ms_measurement
+  - ./ms_sample_legacy
+  - ./ms_instrument_legacy
+
+classes:
+  MassSpectrometry:
+    is_a: DataGeneratingActivity
+    description: >
+      A mass spectrometry (MS) assay for the analysis of samples using a mass spectrometer.
+    slots:
+      - acquisition_mode
+      - scan_polarity
+      - scan_window_lower_limit
+      - scan_window_upper_limit
+    slot_usage:
+      acquisition_mode:
+        multivalued: false
+      scan_polarity:
+        multivalued: false
+      scan_window_lower_limit:
+        multivalued: false
+      scan_window_upper_limit:
+        multivalued: false
+      carried_out_by:
+        range: MassSpectrometer
+        maximum_cardinality: 1
+        recommended: true
+        multivalued: true
+        inlined: false
+        inlined_as_list: false
+      evaluated_entity:
+        range: MaterialSample
+        required: true
+        multivalued: false
+        inlined: false
+        inlined_as_list: false

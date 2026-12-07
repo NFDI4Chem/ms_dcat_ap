@@ -10,99 +10,17 @@ default_prefix: ms_dcat_ap
 default_range: string
 prefixes:
   ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
-  linkml: https://w3id.org/linkml/
-  MS: http://purl.obolibrary.org/obo/MS_
   material_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
   chemical_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
-  #chemdcatap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-  dcat: http://www.w3.org/ns/dcat#
-  CHMO: http://purl.obolibrary.org/obo/CHMO_
   OBI: http://purl.obolibrary.org/obo/OBI_
   CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  CHMO: http://purl.obolibrary.org/obo/CHMO_
   qudt: http://qudt.org/schema/qudt/
   unit: http://qudt.org/vocab/unit/
 
 imports:
-  - linkml:types
-  - dcatap_plus:latest/schema/dcat_ap_plus
-  - ms_sample
-  - ms_instrument
-  - ms_measurement
-  - ms_dataset
-
-classes:
-  MSSample:
-    is_a: MaterialSample
-    description: >
-      A material sample investigated by mass spectrometry, providing common
-      slots such as solvent and injection volume. Concrete subclasses are
-      SubstanceMSSample (known composition) and MaterialMSSample (unknown
-      composition).
-    slots:
-      - solvent
-      - injection_volume
-
-  MassSpectrometer:
-    is_a: Device
-    class_uri: CHMO:0000982
-    description: >
-      A mass spectrometer used for the analysis of samples in mass spectrometry (MS).
-    slots:
-      - manufacturer
-      - model
-      - mass_analyzer_type
-      - ionization_type
-      - detector_type
-    slot_usage:
-      manufacturer:
-        multivalued: false
-        recommended: true
-      model:
-        multivalued: false
-        recommended: true
-      mass_analyzer_type:
-        multivalued: false
-        recommended: true
-      ionization_type:
-        multivalued: false
-        recommended: true
-      detector_type:
-        multivalued: false
-        required: false
-
-  MassSpectrometry:
-    is_a: DataGeneratingActivity
-    description: >
-      A mass spectrometry (MS) assay for the analysis of samples using a mass spectrometer.
-    slots:
-      - acquisition_mode
-      - scan_polarity
-      - scan_window_lower_limit
-      - scan_window_upper_limit
-    slot_usage:
-      acquisition_mode:
-        multivalued: false
-        recommended: true
-      scan_polarity:
-        multivalued: false
-        recommended: true
-      scan_window_lower_limit:
-        multivalued: false
-        recommended: true
-      scan_window_upper_limit:
-        multivalued: false
-        recommended: true
-      carried_out_by:
-        range: MassSpectrometer
-        maximum_cardinality: 1
-        recommended: true
-        multivalued: true
-        inlined: false
-        inlined_as_list: false
-      evaluated_entity:
-        range: MaterialSample
-        required: true
-        multivalued: false
-        inlined: false
-        inlined_as_list: false
+  - profiles/ms_sample_legacy
+  - profiles/ms_instrument_legacy
+  - profiles/ms_measurement_legacy
+  - common/ms_dataset
