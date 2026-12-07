@@ -10,9 +10,9 @@ This project implements a domain-specific DCAT-AP profile for mass spectrometry 
 
 ### Schema Modules and Imports
 
-- Name topic modules for the concepts they group. `ms_dataset.yaml` defines `MSDataset`. `ms_measurement.yaml` groups acquisition parameters, `ms_instrument.yaml` groups instrument attributes, and `ms_sample.yaml` defines `MSSample` and its two subtypes.
-- The profile entry points contain schema metadata and imports. Shared definitions live in the topic modules. Each `ms_<topic>_<profile>.yaml` module adds the corresponding profile-specific definitions. Import one variant of each topic per profile so LinkML sees one definition per class and slot.
-- Reuse the published ChemDCAT-AP and DCAT-AP+ schemas through their `latest` aliases. The MS sample module imports ChemDCAT-AP. Keep `chemical_entities_ap.yaml`, `material_entities_ap.yaml`, and `chemical_reaction_ap.yaml` as import-only forwarders for tools that resolve upstream bare imports from the local schema directory. Use the same alias for the entry point and the forwarders.
+- Place shared topic modules in `common/` and name them for the concepts they group. `ms_dataset.yaml` defines `MSDataset`. `ms_measurement.yaml` groups acquisition parameters, `ms_instrument.yaml` groups instrument attributes, and `ms_sample.yaml` defines `MSSample` and its two subtypes.
+- Keep the two profile entry points at the schema root. They contain schema metadata and imports. Shared definitions live in the topic modules. Each `profiles/ms_<topic>_<profile>.yaml` module adds the corresponding profile-specific definitions. Import one variant of each topic per profile so LinkML sees one definition per class and slot.
+- Reuse the published ChemDCAT-AP and DCAT-AP+ schemas through their `latest` aliases. The MS sample module imports ChemDCAT-AP. Keep `chemical_entities_ap.yaml`, `material_entities_ap.yaml`, and `chemical_reaction_ap.yaml` at the schema root as import-only forwarders for tools that resolve upstream bare imports from the local schema directory. Use the same alias for the entry point and the forwarders.
 
 ### Profiles and MIChI Scope
 
@@ -37,7 +37,7 @@ A mixture is a new sample with its own identifier. Its preparation and provenanc
 - **Project Artifacts (`project/`):**
   - Generated Java, TypeScript, OWL, and JSON-Schema definitions. **Never edit manually; always regenerate!**
 - **Documentation (`docs/`):**
-  - Schema documentation is generated into `docs/elements/` and built via MkDocs.
+  - Schema documentation is generated into `docs/elements/` and built via MkDocs. The published YAML files in `docs/schema/` preserve the source directory layout.
 
 ---
 

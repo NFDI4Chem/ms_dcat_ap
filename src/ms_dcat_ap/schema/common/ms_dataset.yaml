@@ -14,7 +14,7 @@ prefixes:
 
 imports:
   - dcatap_plus:latest/schema/dcat_ap_plus
-  - ms_sample
+  - ./ms_sample
 
 classes:
   MSDataset:

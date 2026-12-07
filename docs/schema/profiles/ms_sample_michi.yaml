@@ -9,7 +9,7 @@ prefixes:
   ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
 
 imports:
-  - ms_sample
+  - ../common/ms_sample
 
 slots:
   solvent:

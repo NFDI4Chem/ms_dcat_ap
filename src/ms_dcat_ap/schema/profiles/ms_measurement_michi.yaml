@@ -9,9 +9,9 @@ prefixes:
   ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
 
 imports:
-  - ms_measurement
-  - ms_sample_michi
-  - ms_instrument_michi
+  - ../common/ms_measurement
+  - ./ms_sample_michi
+  - ./ms_instrument_michi
 
 classes:
   MassSpectrometry:

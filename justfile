@@ -257,6 +257,7 @@ _test-examples: test-examples
 _gen-yaml:
   mkdir -p {{distrib_schema_path}}
   cp {{source_schema_dir}}/*.yaml {{distrib_schema_path}}/
+  cp -R {{source_schema_dir}}/common {{source_schema_dir}}/profiles {{distrib_schema_path}}/
 
 # Overridable recipe to add project-specific artifacts to the distribution schema path
 _add-artifacts:

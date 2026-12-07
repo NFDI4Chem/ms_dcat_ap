@@ -21,7 +21,7 @@ prefixes:
   unit: http://qudt.org/vocab/unit/
 
 imports:
-  - ms_sample_michi
-  - ms_instrument_michi
-  - ms_measurement_michi
-  - ms_dataset
+  - profiles/ms_sample_michi
+  - profiles/ms_instrument_michi
+  - profiles/ms_measurement_michi
+  - common/ms_dataset

@@ -10,7 +10,7 @@ prefixes:
   CHMO: http://purl.obolibrary.org/obo/CHMO_
 
 imports:
-  - ms_instrument
+  - ../common/ms_instrument
 
 classes:
   MassSpectrometer:

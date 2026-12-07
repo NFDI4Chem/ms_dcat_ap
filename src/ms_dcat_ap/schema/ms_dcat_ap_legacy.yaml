@@ -20,7 +20,7 @@ prefixes:
   unit: http://qudt.org/vocab/unit/
 
 imports:
-  - ms_sample_legacy
-  - ms_instrument_legacy
-  - ms_measurement_legacy
-  - ms_dataset
+  - profiles/ms_sample_legacy
+  - profiles/ms_instrument_legacy
+  - profiles/ms_measurement_legacy
+  - common/ms_dataset
