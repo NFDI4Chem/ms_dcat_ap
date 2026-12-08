@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://NFDI4Chem.github.io/ms_dcat_ap/michi_mapping/">
       
       
-        <link rel="prev" href="../class_relationships/">
+        <link rel="prev" href="../elements/">
       
       
         <link rel="next" href="../about/">
@@ -319,33 +319,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../class_relationships/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Class Relationships
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -535,13 +508,13 @@
 
 
 <h1 id="liquid-ms-michi-mapping">Liquid MS MIChI mapping</h1>
-<p>This table tracks the two agreed sheets in the Liquid MS MIChI workbook. Row numbers identify workbook entries, including entries without a field number. Cardinalities are transcribed from the workbook. <code>1.0</code> means exactly one, and a dash indicates a blank cell. Where the workbook distinguishes recommended and optional fields by color, the table records that distinction. Workbook reporting levels apply to individual fields.</p>
-<p><strong>Implemented</strong> means the current schema covers the entry. <strong>Partial</strong> means a corresponding field exists and some semantics or constraints still need work. <strong>Open</strong> means the mapping is proposed or needs a decision. <strong>Group</strong> identifies a workbook heading whose children are mapped separately. LinkML defines the actual validation rules. Mandatory entries apply to <code>michi</code> in the relevant context, while <code>legacy</code> can accept incomplete metadata.</p>
+<p>These tables track the two agreed sheets in the Liquid MS MIChI workbook. The <code>No.</code> column gives the field number from the workbook. Cardinalities are transcribed from the workbook. <code>1.0</code> means exactly one, and a dash indicates a blank cell. Where the workbook distinguishes recommended and optional fields by color, the table records that distinction. Workbook reporting levels apply to individual fields.</p>
+<p><strong>Implemented</strong> means the schema covers the agreed profile requirement. The mapping notes any differences from the workbook. <strong>Partial</strong> means a corresponding field exists and some semantics or constraints still need work. <strong>Open</strong> means the mapping is proposed or needs a decision. <strong>Group</strong> identifies a workbook heading whose children are mapped separately. LinkML defines the actual validation rules. The cardinality column records workbook requirements. The final column describes how each profile applies them.</p>
 <h2 id="general-post-workshop-v0">General - post workshop (V0)</h2>
 <table>
 <thead>
 <tr>
-<th>Row / field</th>
+<th>No.</th>
 <th>Workbook property</th>
 <th>Cardinality / applicability</th>
 <th>LinkML target and status</th>
@@ -549,199 +522,199 @@
 </thead>
 <tbody>
 <tr>
-<td>8 / 1.0</td>
+<td>1.0</td>
 <td>Mass Spectrometry Assay</td>
 <td>1.0 per assay</td>
 <td><strong>Implemented.</strong> <code>MassSpectrometry</code> describes one acquisition. <code>MSDataset.was_generated_by</code> can reference several acquisitions.</td>
 </tr>
 <tr>
-<td>9 / —</td>
+<td>—</td>
 <td>mass spectrometry type</td>
 <td>1–n</td>
 <td><strong>Open.</strong> Evaluate a controlled technique classification on <code>MassSpectrometry</code>.</td>
 </tr>
 <tr>
-<td>10 / 1.1</td>
+<td>1.1</td>
 <td>MS Sample</td>
 <td>1.0 per measurement</td>
-<td><strong>Implemented.</strong> <code>MassSpectrometry.evaluated_entity</code> references one <code>MaterialSample</code>, including <code>MSSample</code> and external subtypes.</td>
+<td><strong>Implemented.</strong> <code>MassSpectrometry.evaluated_entity</code> references one <code>MaterialSample</code>, including the two MS sample types and external subtypes.</td>
 </tr>
 <tr>
-<td>11 / 1.1.1</td>
+<td>1.1.1</td>
 <td>Analysed Compound and/or Sample preparation</td>
 <td>Analysed Compound 1–n and/or Sample 1</td>
-<td><strong>Partial.</strong> <code>SubstanceMSSample.composed_of</code> describes known compounds. Preserve the sample reference for preparation history in its source schema. The workbook's alternatives and compound identifiers need review.</td>
+<td><strong>Implemented.</strong> Both profiles identify each sample by one <code>MaterialSample.id</code>. A <code>MaterialMSSample</code> can describe a complex sample without naming its compounds. A <code>SubstanceMSSample</code> requires one or more known compounds in <code>composed_of</code> (<code>ChemicalEntity</code>). The sample URI can lead to preparation history in its source schema. The workbook lists molfile, ChEBI and PubChem alternatives. The profile does not validate those export formats or ChEBI leaf membership.</td>
 </tr>
 <tr>
-<td>12 / 1.1.1.1</td>
+<td>1.1.1.1</td>
 <td>Concentration of analyte</td>
 <td>0–n, recommended</td>
-<td><strong>Partial.</strong> <code>SubstanceMSSample.has_concentration</code> exists. The concentration needs to identify the analyte within the sample.</td>
+<td><strong>Partial.</strong> Report known values on <code>SubstanceMSSample.has_concentration</code>. Both profiles allow omission. The workbook calls for concentration in quantitative MS and specifies unit families. The profiles do not enforce those conditions or link each concentration to an individual compound in a mixture.</td>
 </tr>
 <tr>
-<td>13 / 1.1.2</td>
+<td>1.1.2</td>
 <td>Solvent</td>
 <td>1–n</td>
-<td><strong>Partial.</strong> <code>MSSample.solvent</code> is currently single-valued and required in MIChI only for <code>MSSample</code> and its subtypes. Decide how to represent mixtures and externally typed samples.</td>
+<td><strong>Implemented.</strong> Both profiles allow either MS sample type to omit <code>solvent</code> (0–n). Each reported <code>SampleSolvent</code> requires its own ID and exactly one <code>ChemicalEntity</code> in <code>composed_of</code>. For a solid sample prepared without a solvent, omit the slot. The workbook allows an explicit “None” and specifies ChEBI leaf identifiers. The schema does not distinguish omission reasons or check ChEBI leaf membership.</td>
 </tr>
 <tr>
-<td>14 / 1.1.2.1</td>
+<td>1.1.2.1</td>
 <td>Solvent Volume/Volume Ratio</td>
 <td>1–n when solvent is specified</td>
-<td><strong>Open.</strong> Associate the dimensionless ratio with the corresponding solvent component.</td>
+<td><strong>Implemented.</strong> Both profiles accept unknown fractions even when a solvent is listed. Report known fractions via <code>SampleSolvent.has_quantitative_attribute</code> with QUDT quantity kind <code>VolumeFraction</code>. The workbook example of 90 for water corresponds to 0.9 in the schema convention. The generic attribute does not enforce fraction bounds or their sum.</td>
 </tr>
 <tr>
-<td>15 / 1.1.3</td>
+<td>1.1.3</td>
 <td>Injection volume</td>
 <td>1.0</td>
-<td><strong>Partial.</strong> <code>MSSample.injection_volume</code> exists. A measurement-level field would allow different injections of the same sample and apply to external sample types.</td>
+<td><strong>Implemented.</strong> Both MS sample types record <code>injection_volume</code> as a <code>Volume</code> on the sample (0–1 in legacy, exactly one in MIChI). The workbook specifies a litre-based unit. The MS profiles do not enforce that unit family.</td>
 </tr>
 <tr>
-<td>16 / 1.2</td>
+<td>1.2</td>
 <td>Instrument</td>
 <td>1.0</td>
 <td><strong>Implemented.</strong> <code>MassSpectrometry.carried_out_by</code> references one <code>MassSpectrometer</code> in MIChI.</td>
 </tr>
 <tr>
-<td>17 / 1.2.1</td>
+<td>1.2.1</td>
 <td>Manufacturer</td>
 <td>1.0</td>
 <td><strong>Implemented.</strong> <code>MassSpectrometer.manufacturer</code>.</td>
 </tr>
 <tr>
-<td>18 / 1.2.2</td>
+<td>1.2.2</td>
 <td>Model</td>
 <td>1.0</td>
 <td><strong>Implemented.</strong> <code>MassSpectrometer.model</code>.</td>
 </tr>
 <tr>
-<td>19 / 1.2.3</td>
+<td>1.2.3</td>
 <td>Mass analyzer type</td>
 <td>1.0</td>
 <td><strong>Implemented.</strong> <code>MassSpectrometer.mass_analyzer_type</code>.</td>
 </tr>
 <tr>
-<td>20 / 1.2.4</td>
+<td>1.2.4</td>
 <td>Ionization type</td>
 <td>1.0</td>
 <td><strong>Partial.</strong> <code>MassSpectrometer.ionization_type</code> exists. Distinguish the device's capabilities from the ionization method used for a particular measurement.</td>
 </tr>
 <tr>
-<td>21 / 1.2.5</td>
+<td>1.2.5</td>
 <td>Detector type</td>
 <td>0–1, optional</td>
 <td><strong>Implemented.</strong> <code>MassSpectrometer.detector_type</code>.</td>
 </tr>
 <tr>
-<td>22 / 1.2.6</td>
+<td>1.2.6</td>
 <td>Notes</td>
 <td>0–1, optional</td>
 <td><strong>Open.</strong> Check whether the inherited <code>MassSpectrometer.description</code> fits the intended instrument notes.</td>
 </tr>
 <tr>
-<td>23 / 1.3</td>
+<td>1.3</td>
 <td>Software</td>
 <td>0–n</td>
 <td><strong>Open.</strong> Reuse an upstream software entity where suitable. Associate it with acquisition or processing according to its purpose.</td>
 </tr>
 <tr>
-<td>24 / 1.3.1</td>
+<td>1.3.1</td>
 <td>Software purpose</td>
 <td>0–1 per software entry, recommended</td>
 <td><strong>Open.</strong> Record the role of software in the relevant activity.</td>
 </tr>
 <tr>
-<td>25 / 1.3.2</td>
+<td>1.3.2</td>
 <td>Software name</td>
 <td>0–1 per software entry, recommended</td>
 <td><strong>Open.</strong> Map to the name or title of the software entity.</td>
 </tr>
 <tr>
-<td>26 / 1.3.3</td>
+<td>1.3.3</td>
 <td>Software version</td>
 <td>0–1 per software entry, recommended</td>
 <td><strong>Open.</strong> Map to the version of the software used.</td>
 </tr>
 <tr>
-<td>27 / 1.4</td>
+<td>1.4</td>
 <td>Acquisition Parameters</td>
 <td>1–n</td>
 <td><strong>Group.</strong> The current schema puts acquisition slots on <code>MassSpectrometry</code>. Clarify whether the workbook cardinality refers to distinct settings within a run.</td>
 </tr>
 <tr>
-<td>28 / 1.4.1</td>
+<td>1.4.1</td>
 <td>Acquisition mode</td>
 <td>1.0 per parameter set</td>
 <td><strong>Partial.</strong> <code>MassSpectrometry.acquisition_mode</code> is a single value required in MIChI. Clarify how to represent changes within one acquisition.</td>
 </tr>
 <tr>
-<td>29 / 1.4.2</td>
+<td>1.4.2</td>
 <td>Scan polarity</td>
 <td>1.0 per parameter set</td>
 <td><strong>Partial.</strong> <code>MassSpectrometry.scan_polarity</code> supports positive or negative polarity. Polarity switching needs a measurement-level representation.</td>
 </tr>
 <tr>
-<td>30 / 1.4.3</td>
+<td>1.4.3</td>
 <td>Scan window lower limit</td>
 <td>1.0 per parameter set</td>
 <td><strong>Partial.</strong> <code>MassSpectrometry.scan_window_lower_limit</code> is a single value required in MIChI. Clarify how to record distinct windows within a run.</td>
 </tr>
 <tr>
-<td>31 / 1.4.4</td>
+<td>1.4.4</td>
 <td>Scan window upper limit</td>
 <td>1.0 per parameter set</td>
 <td><strong>Partial.</strong> <code>MassSpectrometry.scan_window_upper_limit</code> is a single value required in MIChI. Keep the two bounds associated when recording distinct windows.</td>
 </tr>
 <tr>
-<td>32 / 1.4.5</td>
+<td>1.4.5</td>
 <td>MS1 median cycle frequency</td>
 <td>0–1, optional</td>
 <td><strong>Open.</strong> Add a measurement-level quantitative attribute once the quantity and unit are agreed.</td>
 </tr>
 <tr>
-<td>33 / —</td>
+<td>—</td>
 <td>Temperature</td>
 <td>—</td>
 <td><strong>Open.</strong> Identify what was measured, its unit, and whether it applies to the whole acquisition or to a component.</td>
 </tr>
 <tr>
-<td>34 / 1.5</td>
+<td>1.5</td>
 <td>Data Processing</td>
 <td>0–1</td>
 <td><strong>Group.</strong> Evaluate a processing activity using the upstream <code>DataAnalysis</code> pattern.</td>
 </tr>
 <tr>
-<td>35 / 1.5.1</td>
+<td>1.5.1</td>
 <td>Low intensity data point removal</td>
 <td>0–1 when processing is described, recommended</td>
 <td><strong>Open.</strong> Record the intensity threshold and its unit on the processing activity.</td>
 </tr>
 <tr>
-<td>36 / 1.5.2</td>
+<td>1.5.2</td>
 <td>Level of identification confidence</td>
 <td>0–n when processing is described, recommended</td>
 <td><strong>Open.</strong> Associate confidence with each analyte identification.</td>
 </tr>
 <tr>
-<td>37 / 1.5.2.1</td>
+<td>1.5.2.1</td>
 <td>Level of identification confidence standard</td>
 <td>1.0 per confidence entry</td>
 <td><strong>Open.</strong> Reference the standard used for the reported confidence level.</td>
 </tr>
 <tr>
-<td>38 / 1.5.3</td>
+<td>1.5.3</td>
 <td>Spectrum representation</td>
 <td>0–1 when processing is described, recommended</td>
 <td><strong>Open.</strong> Classify the representation at measurement or output level where it is meaningful for the run.</td>
 </tr>
 <tr>
-<td>39 / 1.5.4</td>
+<td>1.5.4</td>
 <td>Base peak m/z</td>
 <td>0–1 when processing is described, recommended</td>
 <td><strong>Open.</strong> Clarify which measurement-level summary the workbook calls for. Base peak m/z normally varies by spectrum.</td>
 </tr>
 <tr>
-<td>40 / 1.5.5</td>
+<td>1.5.5</td>
 <td>Base peak intensity</td>
 <td>0–1 when processing is described, recommended</td>
 <td><strong>Open.</strong> Clarify the run-level summary and its unit, keeping it paired with the corresponding base peak m/z.</td>
@@ -753,7 +726,7 @@
 <table>
 <thead>
 <tr>
-<th>Row / field</th>
+<th>No.</th>
 <th>Workbook property</th>
 <th>Cardinality / applicability</th>
 <th>LinkML target and status</th>
@@ -761,103 +734,103 @@
 </thead>
 <tbody>
 <tr>
-<td>8 / 1.A</td>
+<td>1.A</td>
 <td>Electrospray Ionisation (ESI)</td>
 <td>1.0 in the ESI context</td>
 <td><strong>Open.</strong> Link the ESI technique classification to <code>MassSpectrometry</code> and use it to identify when ESI requirements apply.</td>
 </tr>
 <tr>
-<td>9 / 1.A.1</td>
+<td>1.A.1</td>
 <td>Instrument</td>
 <td>0–1</td>
 <td><strong>Group.</strong> Describe the ESI source hardware associated with the instrument used.</td>
 </tr>
 <tr>
-<td>10 / 1.A.1.1</td>
+<td>1.A.1.1</td>
 <td>Interface manufacturer</td>
 <td>—, red fill</td>
 <td><strong>Open.</strong> Record the interface manufacturer in the ESI source description.</td>
 </tr>
 <tr>
-<td>11 / 1.A.1.2</td>
+<td>1.A.1.2</td>
 <td>Interface model</td>
 <td>—, red fill</td>
 <td><strong>Open.</strong> Record the interface model in the ESI source description.</td>
 </tr>
 <tr>
-<td>12 / 1.A.1.3</td>
+<td>1.A.1.3</td>
 <td>Sprayer type</td>
 <td>—, red fill</td>
 <td><strong>Open.</strong> Record the sprayer type in the ESI source description.</td>
 </tr>
 <tr>
-<td>13 / 1.A.1.4</td>
+<td>1.A.1.4</td>
 <td>Sprayer manufacturer</td>
 <td>—, red fill</td>
 <td><strong>Open.</strong> Record the sprayer manufacturer in the ESI source description.</td>
 </tr>
 <tr>
-<td>14 / 1.A.1.5</td>
+<td>1.A.1.5</td>
 <td>Sprayer model</td>
 <td>—, red fill</td>
 <td><strong>Open.</strong> Record the sprayer model in the ESI source description.</td>
 </tr>
 <tr>
-<td>15 / 1.A.2</td>
+<td>1.A.2</td>
 <td>Acquisition Parameters</td>
 <td>—</td>
 <td><strong>Group.</strong> Describe the ESI settings used in the acquisition.</td>
 </tr>
 <tr>
-<td>16 / 1.A.2.1</td>
+<td>1.A.2.1</td>
 <td>Supply type</td>
 <td>1.0, red fill</td>
 <td><strong>Open.</strong> Use a controlled electrospray supply type. Confirm the intended requirement because the numeric cardinality and fill differ.</td>
 </tr>
 <tr>
-<td>17 / 1.A.2.2</td>
+<td>1.A.2.2</td>
 <td>tip voltage</td>
 <td>1.0</td>
 <td><strong>Open.</strong> Record the tip voltage as a quantity in volts in the ESI settings.</td>
 </tr>
 <tr>
-<td>18 / 1.A.2.3</td>
+<td>1.A.2.3</td>
 <td>cone voltage</td>
 <td>1.0</td>
 <td><strong>Open.</strong> Record the cone voltage as a quantity in volts and clarify applicability when the source has no cone.</td>
 </tr>
 <tr>
-<td>19 / 1.A.2.4</td>
+<td>1.A.2.4</td>
 <td>acceleration voltage</td>
 <td>1.0</td>
 <td><strong>Open.</strong> Record the acceleration voltage as a quantity in volts and clarify applicability by instrument design.</td>
 </tr>
 <tr>
-<td>20 / 1.A.2.5</td>
+<td>1.A.2.5</td>
 <td>nebulization gas</td>
 <td>0–n, recommended</td>
 <td><strong>Open.</strong> Reference the gas types used for nebulization in the ESI settings.</td>
 </tr>
 <tr>
-<td>21 / 1.A.2.6</td>
+<td>1.A.2.6</td>
 <td>nebulization gas flow rate</td>
 <td>0–1, recommended</td>
 <td><strong>Open.</strong> Record the nebulization gas volumetric flow rate with its unit.</td>
 </tr>
 <tr>
-<td>22 / 1.A.2.7</td>
+<td>1.A.2.7</td>
 <td>cone gas</td>
 <td>0–n, recommended</td>
 <td><strong>Open.</strong> Reference the gas types used as cone gas in the ESI settings.</td>
 </tr>
 <tr>
-<td>23 / 1.A.2.8</td>
+<td>1.A.2.8</td>
 <td>cone gas flow rate</td>
 <td>0–1, recommended</td>
 <td><strong>Open.</strong> Record the cone gas volumetric flow rate with its unit.</td>
 </tr>
 <tr>
-<td>24 / 1.A.2.9</td>
+<td>1.A.2.9</td>
 <td>source temperature</td>
 <td>1.0</td>
 <td><strong>Open.</strong> Record the source temperature as a quantity in kelvin in the ESI settings.</td>
@@ -901,7 +874,7 @@
     >
       
         <a
-          href="../class_relationships/"
+          href="../elements/"
           class="md-footer__link md-footer__link--prev"
           rel="prev"
         >
@@ -913,7 +886,7 @@
               <span class="md-footer__direction">
                 Previous
               </span>
-              Class Relationships
+              Schema
             </div>
           </div>
         </a>

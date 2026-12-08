@@ -318,33 +318,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../class_relationships/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Class Relationships
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../michi_mapping/" class="md-nav__link">
         
   
@@ -529,8 +502,7 @@
 
 
 <h1 id="slot-solvent">Slot: solvent</h1>
-<p><em>A solvent used in liquid mass spectrometry (MS) for sample preparation.</em></p>
-<p>__</p>
+<p><em>The reported solvent constituents of the MS sample, each identified by exactly one chemical entity.</em></p>
 <div>
 <p>URI: <a href="https://w3id.org/NFDI4Chem/ms-dcat-ap/solvent">ms_dcat_ap:solvent</a></p>
 <!-- no inheritance hierarchy -->
@@ -545,18 +517,13 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../MSSample/">MSSample</a></td>
-<td>A material sample investigated by mass spectrometry, providing common slots such as solvent and injection volume. Concrete subclasses are SubstanceMSSample (known composition) and MaterialMSSample (unknown composition).</td>
+<td><a href="../MaterialMSSample/">MaterialMSSample</a></td>
+<td>A material sample prepared for mass spectrometry, such as a complex extract.</td>
 <td>no</td>
 </tr>
 <tr>
 <td><a href="../SubstanceMSSample/">SubstanceMSSample</a></td>
-<td>A mass spectrometry sample of known composition (substance) prepared for and investigated by Mass Spectrometry (MS).</td>
-<td>no</td>
-</tr>
-<tr>
-<td><a href="../MaterialMSSample/">MaterialMSSample</a></td>
-<td>A mass spectrometry sample of unknown composition (material) prepared for and investigated by Mass Spectrometry (MS).</td>
+<td>A sample prepared for mass spectrometry to investigate one or more known compounds.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -573,11 +540,29 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../ChemicalEntity/">ChemicalEntity</a></td>
+<td><a href="../SampleSolvent/">SampleSolvent</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../MSSample/">MSSample</a></td>
+<td><a href="../MaterialMSSample/">MaterialMSSample</a>, <a href="../SubstanceMSSample/">SubstanceMSSample</a></td>
+</tr>
+<tr>
+<td>### Cardinality and Requirements</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multivalued</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
@@ -608,14 +593,17 @@
 <h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">solvent</span>
-<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;A</span><span class="nv"> </span><span class="s">solvent</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">liquid</span><span class="nv"> </span><span class="s">mass</span><span class="nv"> </span><span class="s">spectrometry</span><span class="nv"> </span><span class="s">(MS)</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">sample</span><span class="nv"> </span><span class="s">preparation.</span>
-
-<span class="w">  </span><span class="s">&#39;</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The reported solvent constituents of the MS sample, each identified by</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">exactly one chemical entity.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/NFDI4Chem/ms-dcat-ap</span>
 <span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">domain_of</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MSSample</span>
-<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalEntity</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MaterialMSSample</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SubstanceMSSample</span>
+<span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SampleSolvent</span>
+<span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 </details>
 </div>

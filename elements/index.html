@@ -14,7 +14,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../class_relationships/">
+        <link rel="next" href="../michi_mapping/">
       
       
         
@@ -424,33 +424,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../class_relationships/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Class Relationships
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../michi_mapping/" class="md-nav__link">
         
   
@@ -674,6 +647,10 @@
 <td>A liquid ChemicalSubstance that dissolves or that is capable of dissolving a ChemicalSubstance.</td>
 </tr>
 <tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SampleSolvent/">SampleSolvent</a></td>
+<td>One identified solvent constituent in a particular sample. When its volume fraction is known, report it under has_quantitative_attribute with the QUDT quantity kind VolumeFraction and a dimensionless value from 0 to 1.</td>
+</tr>
+<tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Software/">Software</a></td>
 <td>An instrument composed of a series of instructions that can be interpreted by or directly executed by a computer.</td>
 </tr>
@@ -758,16 +735,8 @@
 <td>A Sample that was derived from a previous MaterialSample or some other kind of MaterialEntity.</td>
 </tr>
 <tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MSSample/">MSSample</a></td>
-<td>A material sample investigated by mass spectrometry, providing common slots such as solvent and injection volume. Concrete subclasses are SubstanceMSSample (known composition) and MaterialMSSample (unknown composition).</td>
-</tr>
-<tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MaterialMSSample/">MaterialMSSample</a></td>
-<td>A mass spectrometry sample of unknown composition (material) prepared for and investigated by Mass Spectrometry (MS).</td>
-</tr>
-<tr>
-<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SubstanceMSSample/">SubstanceMSSample</a></td>
-<td>A mass spectrometry sample of known composition (substance) prepared for and investigated by Mass Spectrometry (MS).</td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MaterialMSSample/">MaterialMSSample</a></td>
+<td>A material sample prepared for mass spectrometry, such as a complex extract.</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SubstanceSample/">SubstanceSample</a></td>
@@ -776,6 +745,10 @@
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="PolymerSample/">PolymerSample</a></td>
 <td>A SubstanceSample derived from a Polymer.</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="SubstanceMSSample/">SubstanceMSSample</a></td>
+<td>A sample prepared for mass spectrometry to investigate one or more known compounds.</td>
 </tr>
 <tr>
 <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MaterialEntity/">MaterialEntity</a></td>
@@ -1510,7 +1483,7 @@
 </tr>
 <tr>
 <td><a href="solvent/">solvent</a></td>
-<td>A solvent used in liquid mass spectrometry (MS) for sample preparation.</td>
+<td>The reported solvent constituents of the MS sample, each identified by exactly one chemical entity.</td>
 </tr>
 <tr>
 <td><a href="source/">source</a></td>
@@ -1802,7 +1775,7 @@
       
       
         <a
-          href="../class_relationships/"
+          href="../michi_mapping/"
           class="md-footer__link md-footer__link--next"
           rel="next"
         >
@@ -1811,7 +1784,7 @@
               <span class="md-footer__direction">
                 Next
               </span>
-              Class Relationships
+              MIChI Mapping
             </div>
           </div>
           <div class="md-footer__button md-icon">

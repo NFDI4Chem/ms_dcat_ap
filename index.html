@@ -326,13 +326,91 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#profiles-and-naming" class="md-nav__link">
+  <a href="#datasets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Profiles and naming
+        Datasets
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measurements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Samples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Samples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solvent-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solvent composition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation profiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-organization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema organization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schema organization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming conventions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -359,33 +437,6 @@
     
   
     Schema
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="class_relationships/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Class Relationships
   
 
     
@@ -479,13 +530,91 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#profiles-and-naming" class="md-nav__link">
+  <a href="#datasets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Profiles and naming
+        Datasets
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measurements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Samples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Samples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solvent-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solvent composition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation profiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-organization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema organization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schema organization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming conventions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -511,44 +640,58 @@
 
 
 <h1 id="mass-spectrometry-data-model">Mass spectrometry data model</h1>
-<p>An <a href="elements/MSDataset/">MSDataset</a> collects data from one or more measurements. Each <a href="elements/MassSpectrometry/">MassSpectrometry</a> instance represents one acquisition on a <a href="elements/MassSpectrometer/">MassSpectrometer</a>. A measurement can produce many spectra. The schema describes metadata at the measurement level. Repeated measurements of the same sample have separate identifiers.</p>
-<table>
-<thead>
-<tr>
-<th>From</th>
-<th>Relationship</th>
-<th>To</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>MSDataset</td>
-<td><code>was_generated_by</code></td>
-<td>One or more MassSpectrometry activities</td>
-</tr>
-<tr>
-<td>MassSpectrometry</td>
-<td><code>carried_out_by</code></td>
-<td>At most one MassSpectrometer, required in the MIChI profile</td>
-</tr>
-<tr>
-<td>MassSpectrometry</td>
-<td><code>evaluated_entity</code></td>
-<td>The MaterialSample examined in this measurement</td>
-</tr>
-<tr>
-<td>MSDataset</td>
-<td><code>is_about_entity</code></td>
-<td>The MaterialSample or samples described by the dataset</td>
-</tr>
-</tbody>
-</table>
-<p>Use sample identifiers in both sample relationships. <a href="elements/MSSample/">MSSample</a> specializes MaterialSample with MS sample metadata. An external profile can supply another MaterialSample subtype, such as EnvironmentalSample. A mixture has its own sample identifier. Its preparation history belongs to the sample schema.</p>
-<h2 id="profiles-and-naming">Profiles and naming</h2>
-<p>Use <a href="schema/ms_dcat_ap_legacy.yaml">legacy</a> for historical records with limited metadata and <a href="schema/ms_dcat_ap_michi.yaml">michi</a> for current records with stricter requirements. Both profiles use the same classes and relationships. The initial MIChI scope is the <strong>General - post workshop (V0)</strong> and <strong>done-ESI</strong> sheets of the Liquid MS MIChI workbook. The MIChI profile is under development. It targets coverage of mandatory, recommended, and optional fields from these sheets, with ESI requirements applying to ESI measurements. The workbook reporting levels describe individual fields.</p>
-<p>Class names use PascalCase, slots and YAML filenames use snake_case, and schema names and titles use kebab-case. Shared topic modules live in <code>common/</code>, for example <code>common/ms_measurement.yaml</code> for acquisition parameters. The schema entry points at the root import variants from <code>profiles/</code>. Variants with the suffixes <code>_legacy</code> and <code>_michi</code> define the fields and classes whose constraints differ by profile. The downloadable schemas use the same directory layout. Example filenames follow <code>ClassName-###.yaml</code>, for example <code>MSDataset-001.yaml</code>.</p>
-<p>Both profiles resolve ChemDCAT-AP through its <code>latest</code> alias in the MS sample module. Schema generation and validation need access to the published imports. When upstream changes the alias, both profiles use the newly selected version. <a href="https://nfdi-de.github.io/chem-dcat-ap/latest/">ChemDCAT-AP documentation</a></p>
-<p><a href="elements/">Browse the schema reference</a></p>
+<p>MS-DCAT-AP describes research data at the measurement level. One dataset can cover several samples. Each measurement examines one sample and can produce many spectra. <a href="elements/">Browse the schema reference</a></p>
+<h2 id="datasets">Datasets</h2>
+<p>An <code>MSDataset</code> records which measurements generated the data and which samples the data describe. <a href="elements/MSDataset/">MSDataset</a></p>
+<ul>
+<li><code>was_generated_by</code> links to one or more measurements. It is required in both profiles.</li>
+<li><code>is_about_entity</code> lists the identifiers of the samples covered by the dataset. It is recommended in both profiles.</li>
+</ul>
+<h2 id="measurements">Measurements</h2>
+<p>A <code>MassSpectrometry</code> instance represents one acquisition. Its required <code>evaluated_entity</code> is the identifier of exactly one measured sample. Repeated acquisitions of the same sample have distinct measurement identifiers and share the same sample identifier. <a href="elements/MassSpectrometry/">MassSpectrometry</a></p>
+<p>The <code>carried_out_by</code> slot links the measurement to at most one mass spectrometer. This link is optional in legacy and required in MIChI. <a href="elements/MassSpectrometer/">MassSpectrometer</a></p>
+<h2 id="samples">Samples</h2>
+<p>Both dataset and measurement records can reference any <code>MaterialSample</code> subtype, including one defined by an external schema. MS-DCAT-AP provides two types for describing samples locally.</p>
+<ul>
+<li>Use <code>MaterialMSSample</code> for a complex material such as a plant extract. <a href="elements/MaterialMSSample/">MaterialMSSample</a></li>
+<li>Use <code>SubstanceMSSample</code> for a sample prepared to investigate one or more known compounds. Its <code>composed_of</code> slot identifies those compounds. <a href="elements/SubstanceMSSample/">SubstanceMSSample</a></li>
+</ul>
+<p>A mixture prepared from several samples receives its own sample identifier. Its preparation history belongs in the relevant sample schema.</p>
+<h3 id="solvent-composition">Solvent composition</h3>
+<p>Both profiles allow either sample type to omit <code>solvent</code>. When reported, each solvent constituent requires exactly one chemical identity in <code>composed_of</code>. Each entry has its own identifier. Its optional <code>has_quantitative_attribute</code> can record the volume fraction. If the ratio is unknown, omit the fractions in either profile. <a href="elements/SampleSolvent/">SampleSolvent</a></p>
+<p>This excerpt from the rutin reference solution shows methanol/water 70:30 (v/v).</p>
+<div class="highlight"><pre><span></span><code><span class="nt">solvent</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://example.org/samples/rutin-standard/solvent/methanol</span>
+<span class="w">    </span><span class="nt">composed_of</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHEBI:17790</span>
+<span class="w">        </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Methanol</span>
+<span class="w">    </span><span class="nt">has_quantitative_attribute</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.7</span>
+<span class="w">        </span><span class="nt">has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://qudt.org/vocab/quantitykind/VolumeFraction</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://example.org/samples/rutin-standard/solvent/water</span>
+<span class="w">    </span><span class="nt">composed_of</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHEBI:15377</span>
+<span class="w">        </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Water</span>
+<span class="w">    </span><span class="nt">has_quantitative_attribute</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="w">        </span><span class="nt">has_quantity_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://qudt.org/vocab/quantitykind/VolumeFraction</span>
+</code></pre></div>
+<h2 id="validation-profiles">Validation profiles</h2>
+<p>The profiles share the same classes and relationships. Every record that satisfies MIChI also satisfies legacy.</p>
+<ul>
+<li><strong>Legacy</strong> accepts historical records with sparse metadata. Unknown values can be omitted where the profile permits. <a href="schema/ms_dcat_ap_legacy.yaml">Legacy schema</a></li>
+<li><strong>MIChI</strong> has stricter reporting requirements for current measurements. Coverage of the <em>General - post workshop (V0)</em> and <em>done-ESI</em> workbook sheets is under development. The workbook classifies individual fields as mandatory, recommended or optional. ESI-specific requirements apply to ESI measurements. <a href="schema/ms_dcat_ap_michi.yaml">MIChI schema</a> · <a href="michi_mapping/">Workbook mapping</a></li>
+</ul>
+<h2 id="schema-organization">Schema organization</h2>
+<p>The two profile entry points are at the schema root. Shared definitions live in <code>common/</code>. Modules in <code>profiles/</code> use the suffixes <code>_legacy</code> and <code>_michi</code> for definitions with profile-specific constraints. The downloadable schemas follow the same directory layout.</p>
+<p>Both profiles import ChemDCAT-AP through its <code>latest</code> alias. Schema generation and validation need access to the published imports and pick up the version selected by that alias. <a href="https://nfdi-de.github.io/chem-dcat-ap/latest/">ChemDCAT-AP documentation</a></p>
+<h3 id="naming-conventions">Naming conventions</h3>
+<ul>
+<li>Class names use <code>PascalCase</code>.</li>
+<li>Slots and YAML module filenames use <code>snake_case</code>.</li>
+<li>Schema names and titles use <code>kebab-case</code>.</li>
+<li>Example data filenames follow <code>ClassName-###.yaml</code> so the validator can identify the target class.</li>
+</ul>
 
 
 
