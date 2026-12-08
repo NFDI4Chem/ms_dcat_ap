@@ -73,23 +73,15 @@ def test_instantiate_scan_window_upper_limit() -> None:
     assert obj.unit == "unit:NUM"
 
 
-def test_instantiate_ms_sample_base() -> None:
-    obj = pydantic_model.MSSample(
-        id="https://example.org/samples/sample-001",
-        title="Generic MS Sample",
-        description="A base sample entity",
-        solvent="CHEBI:17790",
-    )
-    assert obj.id == "https://example.org/samples/sample-001"
-    assert obj.title == "Generic MS Sample"
-
-
 def test_instantiate_substance_ms_sample() -> None:
     obj = pydantic_model.SubstanceMSSample(
         id="https://example.org/samples/rutin-sample",
         title="Rutin test sample",
         description="Prepared rutin sample in methanol",
-        solvent="CHEBI:17790",
+        solvent=[pydantic_model.SampleSolvent(
+            id="https://example.org/solvents/methanol",
+            composed_of=[pydantic_model.ChemicalEntity(id="CHEBI:17790")]
+        )],
         injection_volume=pydantic_model.Volume(
             value=5.0,
             has_quantity_type="qudt:Volume",
@@ -103,7 +95,7 @@ def test_instantiate_substance_ms_sample() -> None:
         ],
     )
     assert obj.id == "https://example.org/samples/rutin-sample"
-    assert obj.solvent == "CHEBI:17790"
+    assert obj.solvent[0].composed_of[0].id == "CHEBI:17790"
     assert len(obj.composed_of) == 1
 
 
@@ -112,7 +104,10 @@ def test_instantiate_material_ms_sample() -> None:
         id="https://example.org/samples/extract-001",
         title="Arabidopsis leaf extract",
         description="Total plant extract",
-        solvent="CHEBI:17790",
+        solvent=[pydantic_model.SampleSolvent(
+            id="https://example.org/solvents/methanol",
+            composed_of=[pydantic_model.ChemicalEntity(id="CHEBI:17790")]
+        )],
     )
     assert obj.id == "https://example.org/samples/extract-001"
     assert obj.title == "Arabidopsis leaf extract"
@@ -215,8 +210,8 @@ def test_all_schema_classes_are_instantiable() -> None:
 @pytest.mark.parametrize("profile", ["legacy", "michi"])
 def test_material_sample_references(profile: str) -> None:
     schema = SchemaView(f"src/ms_dcat_ap/schema/ms_dcat_ap_{profile}.yaml")
-    assert schema.get_class("MSSample").is_a == "MaterialSample"
-    assert not schema.get_class("MSSample").abstract
+    assert schema.get_class("MaterialMSSample").is_a == "MaterialSample"
+    assert schema.get_class("SubstanceMSSample").is_a == "SubstanceSample"
     for owner, name in (
         ("MassSpectrometry", "evaluated_entity"),
         ("MSDataset", "is_about_entity"),
@@ -229,6 +224,12 @@ def test_material_sample_references(profile: str) -> None:
 @pytest.mark.parametrize("profile", ["legacy", "michi"])
 def test_sample_metadata_requiredness(profile: str) -> None:
     schema = SchemaView(f"src/ms_dcat_ap/schema/ms_dcat_ap_{profile}.yaml")
-    for cls in ("MSSample", "SubstanceMSSample", "MaterialMSSample"):
-        for name in ("solvent", "injection_volume"):
-            assert bool(schema.induced_slot(name, cls).required) == (profile == "michi")
+    for cls in ("SubstanceMSSample", "MaterialMSSample"):
+        assert not schema.induced_slot("solvent", cls).required
+        assert bool(schema.induced_slot("injection_volume", cls).required) == (profile == "michi")
+
+    assert schema.get_class("SampleSolvent").is_a == "DissolvingSubstance"
+    identity = schema.induced_slot("composed_of", "SampleSolvent")
+    assert identity.required
+    assert identity.minimum_cardinality == identity.maximum_cardinality == 1
+    assert not schema.induced_slot("has_quantitative_attribute", "SampleSolvent").required

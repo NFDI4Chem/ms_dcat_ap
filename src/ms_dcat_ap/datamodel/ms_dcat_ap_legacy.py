@@ -251,6 +251,10 @@ class DissolvingSubstanceId(AgenticEntityId):
     pass
 
 
+class SampleSolventId(DissolvingSubstanceId):
+    pass
+
+
 class CatalystId(AgenticEntityId):
     pass
 
@@ -279,19 +283,15 @@ class MaterialSampleId(EvaluatedEntityId):
     pass
 
 
-class MSSampleId(MaterialSampleId):
-    pass
-
-
-class SubstanceMSSampleId(MSSampleId):
-    pass
-
-
-class MaterialMSSampleId(MSSampleId):
+class MaterialMSSampleId(MaterialSampleId):
     pass
 
 
 class SubstanceSampleId(MaterialSampleId):
+    pass
+
+
+class SubstanceMSSampleId(SubstanceSampleId):
     pass
 
 
@@ -3053,6 +3053,35 @@ class DissolvingSubstance(AgenticEntity):
 
 
 @dataclass(repr=False)
+class SampleSolvent(DissolvingSubstance):
+    """
+    One identified solvent constituent in a particular sample. When its volume fraction is known, report it under
+    has_quantitative_attribute with the QUDT quantity kind VolumeFraction and a dimensionless value from 0 to 1.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MS_DCAT_AP["SampleSolvent"]
+    class_class_curie: ClassVar[str] = "ms_dcat_ap:SampleSolvent"
+    class_name: ClassVar[str] = "SampleSolvent"
+    class_model_uri: ClassVar[URIRef] = MS_DCAT_AP.SampleSolvent
+
+    id: Union[str, SampleSolventId] = None
+    composed_of: Union[dict[Union[str, ChemicalEntityId], Union[dict, ChemicalEntity]], list[Union[dict, ChemicalEntity]]] = empty_dict()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SampleSolventId):
+            self.id = SampleSolventId(self.id)
+
+        if self._is_empty(self.composed_of):
+            self.MissingRequiredField("composed_of")
+        self._normalize_inlined_as_list(slot_name="composed_of", slot_type=ChemicalEntity, key_name="id", keyed=True)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class Catalyst(AgenticEntity):
     """
     A ChemicalSubstance or MaterialEntity that initiates or accelerates a ChemicalReaction without itself being
@@ -3575,104 +3604,9 @@ class MaterialSample(EvaluatedEntity):
 
 
 @dataclass(repr=False)
-class MSSample(MaterialSample):
+class MaterialMSSample(MaterialSample):
     """
-    A material sample investigated by mass spectrometry, providing common slots such as solvent and injection volume.
-    Concrete subclasses are SubstanceMSSample (known composition) and MaterialMSSample (unknown composition).
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MS_DCAT_AP["MSSample"]
-    class_class_curie: ClassVar[str] = "ms_dcat_ap:MSSample"
-    class_name: ClassVar[str] = "MSSample"
-    class_model_uri: ClassVar[URIRef] = MS_DCAT_AP.MSSample
-
-    id: Union[str, MSSampleId] = None
-    solvent: Optional[Union[str, ChemicalEntityId]] = None
-    injection_volume: Optional[Union[dict, "Volume"]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, MSSampleId):
-            self.id = MSSampleId(self.id)
-
-        if self.solvent is not None and not isinstance(self.solvent, ChemicalEntityId):
-            self.solvent = ChemicalEntityId(self.solvent)
-
-        if self.injection_volume is not None and not isinstance(self.injection_volume, Volume):
-            self.injection_volume = Volume(**as_dict(self.injection_volume))
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class SubstanceMSSample(MSSample):
-    """
-    A mass spectrometry sample of known composition (substance) prepared for and investigated by Mass Spectrometry
-    (MS).
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = MS["1000457"]
-    class_class_curie: ClassVar[str] = "MS:1000457"
-    class_name: ClassVar[str] = "SubstanceMSSample"
-    class_model_uri: ClassVar[URIRef] = MS_DCAT_AP.SubstanceMSSample
-
-    id: Union[str, SubstanceMSSampleId] = None
-    composed_of: Union[dict[Union[str, ChemicalEntityId], Union[dict, ChemicalEntity]], list[Union[dict, ChemicalEntity]]] = empty_dict()
-    has_qualitative_attribute: Optional[Union[Union[dict, QualitativeAttribute], list[Union[dict, QualitativeAttribute]]]] = empty_list()
-    has_quantitative_attribute: Optional[Union[Union[dict, QuantitativeAttribute], list[Union[dict, QuantitativeAttribute]]]] = empty_list()
-    has_part: Optional[Union[dict[Union[str, EntityId], Union[dict, Entity]], list[Union[dict, Entity]]]] = empty_dict()
-    part_of: Optional[Union[dict[Union[str, EntityId], Union[dict, Entity]], list[Union[dict, Entity]]]] = empty_dict()
-    was_generated_by: Optional[Union[dict[Union[str, ActivityId], Union[dict, Activity]], list[Union[dict, Activity]]]] = empty_dict()
-    title: Optional[str] = None
-    description: Optional[str] = None
-    other_identifier: Optional[Union[Union[dict, Identifier], list[Union[dict, Identifier]]]] = empty_list()
-    derived_from: Optional[Union[dict, Entity]] = None
-    has_concentration: Optional[Union[Union[dict, Concentration], list[Union[dict, Concentration]]]] = empty_list()
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, SubstanceMSSampleId):
-            self.id = SubstanceMSSampleId(self.id)
-
-        if self._is_empty(self.composed_of):
-            self.MissingRequiredField("composed_of")
-        self._normalize_inlined_as_list(slot_name="composed_of", slot_type=ChemicalEntity, key_name="id", keyed=True)
-
-        self._normalize_inlined_as_list(slot_name="has_qualitative_attribute", slot_type=QualitativeAttribute, key_name="value", keyed=False)
-
-        self._normalize_inlined_as_list(slot_name="has_quantitative_attribute", slot_type=QuantitativeAttribute, key_name="value", keyed=False)
-
-        self._normalize_inlined_as_list(slot_name="has_part", slot_type=Entity, key_name="id", keyed=True)
-
-        self._normalize_inlined_as_list(slot_name="part_of", slot_type=Entity, key_name="id", keyed=True)
-
-        self._normalize_inlined_as_list(slot_name="was_generated_by", slot_type=Activity, key_name="id", keyed=True)
-
-        if self.title is not None and not isinstance(self.title, str):
-            self.title = str(self.title)
-
-        if self.description is not None and not isinstance(self.description, str):
-            self.description = str(self.description)
-
-        self._normalize_inlined_as_list(slot_name="other_identifier", slot_type=Identifier, key_name="notation", keyed=False)
-
-        if self.derived_from is not None and not isinstance(self.derived_from, Entity):
-            self.derived_from = Entity(**as_dict(self.derived_from))
-
-        self._normalize_inlined_as_list(slot_name="has_concentration", slot_type=Concentration, key_name="value", keyed=False)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class MaterialMSSample(MSSample):
-    """
-    A mass spectrometry sample of unknown composition (material) prepared for and investigated by Mass Spectrometry
-    (MS).
+    A material sample prepared for mass spectrometry, such as a complex extract.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -3682,12 +3616,19 @@ class MaterialMSSample(MSSample):
     class_model_uri: ClassVar[URIRef] = MS_DCAT_AP.MaterialMSSample
 
     id: Union[str, MaterialMSSampleId] = None
+    solvent: Optional[Union[dict[Union[str, SampleSolventId], Union[dict, SampleSolvent]], list[Union[dict, SampleSolvent]]]] = empty_dict()
+    injection_volume: Optional[Union[dict, "Volume"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
         if not isinstance(self.id, MaterialMSSampleId):
             self.id = MaterialMSSampleId(self.id)
+
+        self._normalize_inlined_as_list(slot_name="solvent", slot_type=SampleSolvent, key_name="id", keyed=True)
+
+        if self.injection_volume is not None and not isinstance(self.injection_volume, Volume):
+            self.injection_volume = Volume(**as_dict(self.injection_volume))
 
         super().__post_init__(**kwargs)
 
@@ -3746,6 +3687,41 @@ class SubstanceSample(MaterialSample):
         self._normalize_inlined_as_list(slot_name="composed_of", slot_type=ChemicalEntity, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="has_amount", slot_type=AmountOfSubstance, key_name="value", keyed=False)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class SubstanceMSSample(SubstanceSample):
+    """
+    A sample prepared for mass spectrometry to investigate one or more known compounds.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = MS["1000457"]
+    class_class_curie: ClassVar[str] = "MS:1000457"
+    class_name: ClassVar[str] = "SubstanceMSSample"
+    class_model_uri: ClassVar[URIRef] = MS_DCAT_AP.SubstanceMSSample
+
+    id: Union[str, SubstanceMSSampleId] = None
+    composed_of: Union[dict[Union[str, ChemicalEntityId], Union[dict, ChemicalEntity]], list[Union[dict, ChemicalEntity]]] = empty_dict()
+    solvent: Optional[Union[dict[Union[str, SampleSolventId], Union[dict, SampleSolvent]], list[Union[dict, SampleSolvent]]]] = empty_dict()
+    injection_volume: Optional[Union[dict, "Volume"]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SubstanceMSSampleId):
+            self.id = SubstanceMSSampleId(self.id)
+
+        if self._is_empty(self.composed_of):
+            self.MissingRequiredField("composed_of")
+        self._normalize_inlined_as_list(slot_name="composed_of", slot_type=ChemicalEntity, key_name="id", keyed=True)
+
+        self._normalize_inlined_as_list(slot_name="solvent", slot_type=SampleSolvent, key_name="id", keyed=True)
+
+        if self.injection_volume is not None and not isinstance(self.injection_volume, Volume):
+            self.injection_volume = Volume(**as_dict(self.injection_volume))
 
         super().__post_init__(**kwargs)
 
@@ -4041,11 +4017,11 @@ class PhysicalStateEnum(EnumDefinitionImpl):
 class slots:
     pass
 
-slots.solvent = Slot(uri=MS_DCAT_AP.solvent, name="solvent", curie=MS_DCAT_AP.curie('solvent'),
-                   model_uri=MS_DCAT_AP.solvent, domain=None, range=Optional[Union[str, ChemicalEntityId]])
-
 slots.injection_volume = Slot(uri=MS_DCAT_AP.injection_volume, name="injection_volume", curie=MS_DCAT_AP.curie('injection_volume'),
                    model_uri=MS_DCAT_AP.injection_volume, domain=None, range=Optional[Union[dict, Volume]])
+
+slots.solvent = Slot(uri=MS_DCAT_AP.solvent, name="solvent", curie=MS_DCAT_AP.curie('solvent'),
+                   model_uri=MS_DCAT_AP.solvent, domain=None, range=Optional[Union[dict[Union[str, SampleSolventId], Union[dict, SampleSolvent]], list[Union[dict, SampleSolvent]]]])
 
 slots.manufacturer = Slot(uri=MS_DCAT_AP.manufacturer, name="manufacturer", curie=MS_DCAT_AP.curie('manufacturer'),
                    model_uri=MS_DCAT_AP.manufacturer, domain=None, range=Optional[Union[dict, Manufacturer]])
@@ -4500,11 +4476,8 @@ slots.MSDataset_is_about_entity = Slot(uri=DCTERMS.subject, name="MSDataset_is_a
 slots.SubstanceMSSample_composed_of = Slot(uri=BFO['0000051'], name="SubstanceMSSample_composed_of", curie=BFO.curie('0000051'),
                    model_uri=MS_DCAT_AP.SubstanceMSSample_composed_of, domain=SubstanceMSSample, range=Union[dict[Union[str, ChemicalEntityId], Union[dict, ChemicalEntity]], list[Union[dict, ChemicalEntity]]])
 
-slots.SubstanceMSSample_has_concentration = Slot(uri=SIO['000008'], name="SubstanceMSSample_has_concentration", curie=SIO.curie('000008'),
-                   model_uri=MS_DCAT_AP.SubstanceMSSample_has_concentration, domain=SubstanceMSSample, range=Optional[Union[Union[dict, Concentration], list[Union[dict, Concentration]]]])
-
-slots.MaterialMSSample_id = Slot(uri=DCATAP_PLUS.id, name="MaterialMSSample_id", curie=DCATAP_PLUS.curie('id'),
-                   model_uri=MS_DCAT_AP.MaterialMSSample_id, domain=MaterialMSSample, range=Union[str, MaterialMSSampleId])
+slots.SampleSolvent_composed_of = Slot(uri=BFO['0000051'], name="SampleSolvent_composed_of", curie=BFO.curie('0000051'),
+                   model_uri=MS_DCAT_AP.SampleSolvent_composed_of, domain=SampleSolvent, range=Union[dict[Union[str, ChemicalEntityId], Union[dict, ChemicalEntity]], list[Union[dict, ChemicalEntity]]])
 
 slots.Manufacturer_value = Slot(uri=PROV.value, name="Manufacturer_value", curie=PROV.curie('value'),
                    model_uri=MS_DCAT_AP.Manufacturer_value, domain=Manufacturer, range=str)

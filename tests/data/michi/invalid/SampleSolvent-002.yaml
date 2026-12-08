@@ -1,0 +1,5 @@
+# Each constituent of this solvent mixture needs its own entry.
+id: https://example.org/samples/reference/solvent/mixture
+composed_of:
+  - id: CHEBI:17790
+  - id: CHEBI:15377

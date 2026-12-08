@@ -1,0 +1,21 @@
+id: https://example.org/samples/plant-treatment
+title: Plant extract from the treatment group
+solvent:
+  - id: https://example.org/samples/plant-treatment/solvent/methanol
+    composed_of:
+      - id: CHEBI:17790
+        title: Methanol
+    has_quantitative_attribute:
+      - value: 0.7
+        has_quantity_type: http://qudt.org/vocab/quantitykind/VolumeFraction
+  - id: https://example.org/samples/plant-treatment/solvent/water
+    composed_of:
+      - id: CHEBI:15377
+        title: Water
+    has_quantitative_attribute:
+      - value: 0.3
+        has_quantity_type: http://qudt.org/vocab/quantitykind/VolumeFraction
+injection_volume:
+  value: 5.0
+  has_quantity_type: qudt:Volume
+  unit: unit:MicroL

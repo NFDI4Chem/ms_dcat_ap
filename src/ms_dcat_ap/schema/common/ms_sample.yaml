@@ -17,45 +17,44 @@ imports:
   - linkml:types
 
 classes:
-  MSSample:
+  MaterialMSSample:
     is_a: MaterialSample
-    description: >
-      A material sample investigated by mass spectrometry, providing common
-      slots such as solvent and injection volume. Concrete subclasses are
-      SubstanceMSSample (known composition) and MaterialMSSample (unknown
-      composition).
+    class_uri: MS:1000457
+    description: A material sample prepared for mass spectrometry, such as a complex extract.
     slots:
       - solvent
       - injection_volume
 
   SubstanceMSSample:
-    is_a: MSSample
-    mixins:
-      - SubstanceSample
+    is_a: SubstanceSample
     class_uri: MS:1000457
-    description: >
-      A mass spectrometry sample of known composition (substance)
-      prepared for and investigated by Mass Spectrometry (MS).
+    description: A sample prepared for mass spectrometry to investigate one or more known compounds.
+    slots:
+      - solvent
+      - injection_volume
     slot_usage:
       composed_of:
-        description: >
-          Analysed Compound : A compound analysed in an mass spectrometry (MS)
-          sample using data acquired from an mass spectrometry (MS) analysis.
+        description: The known compounds investigated in this sample.
         required: true
-      has_concentration:
-        description: >
-          The concentration of the compound analysed in a mass spectrometry (MS)
-          sample using data acquired from a mass spectrometry (MS) analysis
-        recommended: true
+        minimum_cardinality: 1
 
-  MaterialMSSample:
-    is_a: MSSample
-    class_uri: MS:1000457
-    description: >
-      A mass spectrometry sample of unknown composition (material) prepared for and
-      investigated by Mass Spectrometry (MS).
+  SampleSolvent:
+    is_a: DissolvingSubstance
+    description: >-
+      One identified solvent constituent in a particular sample. When its volume
+      fraction is known, report it under has_quantitative_attribute with the QUDT
+      quantity kind VolumeFraction and a dimensionless value from 0 to 1.
     slot_usage:
-      id:
-        description: >
-          Sample ID: The URI identifying a sample and leading to the sample history including its preparation.
+      composed_of:
+        description: The chemical identity of this solvent constituent.
         required: true
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+
+slots:
+  solvent:
+    description: The reported solvent constituents of the MS sample, each identified by exactly one chemical entity.
+    range: SampleSolvent
+    multivalued: true
+    inlined: true
+    inlined_as_list: true

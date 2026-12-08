@@ -10,7 +10,7 @@ This project implements a domain-specific DCAT-AP profile for mass spectrometry 
 
 ### Schema Modules and Imports
 
-- Place shared topic modules in `common/` and name them for the concepts they group. `ms_dataset.yaml` defines `MSDataset`. `ms_measurement.yaml` groups acquisition parameters, `ms_instrument.yaml` groups instrument attributes, and `ms_sample.yaml` defines `MSSample` and its two subtypes.
+- Place shared topic modules in `common/` and name them for the concepts they group. `ms_dataset.yaml` defines `MSDataset`. `ms_measurement.yaml` groups acquisition parameters, `ms_instrument.yaml` groups instrument attributes, and `ms_sample.yaml` defines the two MS sample types and solvent components.
 - Keep the two profile entry points at the schema root. They contain schema metadata and imports. Shared definitions live in the topic modules. Each `profiles/ms_<topic>_<profile>.yaml` module adds the corresponding profile-specific definitions. Import one variant of each topic per profile so LinkML sees one definition per class and slot.
 - Reuse the published ChemDCAT-AP and DCAT-AP+ schemas through their `latest` aliases. The MS sample module imports ChemDCAT-AP. Keep `chemical_entities_ap.yaml`, `material_entities_ap.yaml`, and `chemical_reaction_ap.yaml` at the schema root as import-only forwarders for tools that resolve upstream bare imports from the local schema directory. Use the same alias for the entry point and the forwarders.
 
@@ -28,7 +28,10 @@ This project implements a domain-specific DCAT-AP profile for mass spectrometry 
 | `MSDataset` | A `Dataset` with one or more `MassSpectrometry` activities linked by required `was_generated_by`. Recommended `is_about_entity` can reference multiple `MaterialSample` instances. |
 | `MassSpectrometry` | One acquisition as a `DataGeneratingActivity`. Required `evaluated_entity` identifies the measured `MaterialSample`. `carried_out_by` links to at most one `MassSpectrometer`, required under MIChI. A measurement can produce many spectra. Model metadata at measurement level. |
 | `MassSpectrometer` | A concrete `Device` that can be used by multiple measurements. |
-| `MSSample` | A concrete `MaterialSample` subtype for MS-specific sample metadata. Both sample relationships also accept identifiers for externally defined `MaterialSample` subtypes such as `EnvironmentalSample`. |
+| `MaterialMSSample` | A `MaterialSample` subtype for complex MS samples. |
+| `SubstanceMSSample` | A `SubstanceSample` subtype for MS samples with one or more known compounds. |
+
+Both MS sample types use the optional slot `solvent` to describe each constituent as a `SampleSolvent` derived from `DissolvingSubstance`. Each entry has its own ID, exactly one chemical identity in `composed_of`, and optional quantitative attributes for known volume fractions. Sample relationships also accept identifiers for externally defined `MaterialSample` subtypes.
 
 A mixture is a new sample with its own identifier. Its preparation and provenance belong to the relevant sample schema. A dataset with different samples can link to their respective measurements and refer to the samples themselves.
 
@@ -72,7 +75,7 @@ A mixture is a new sample with its own identifier. Its preparation and provenanc
 - **Naming Conventions:**
   - **Schema Names (`name:` and `title:` in YAML):** Use `kebab-case` (e.g., `ms-dcat-ap-legacy`, `ms-dataset`, `ms-sample`, `ms-instrument`, `ms-measurement`, `ms-dcat-ap-michi`).
   - **Schema files:** Use `snake_case` and name modules for their domain concept, for example `ms_dataset.yaml` and `ms_measurement.yaml`.
-  - **Classes:** Use PascalCase, for example `MSDataset`, `MassSpectrometry`, `MSSample`, and `MassSpectrometer`.
+  - **Classes:** Use PascalCase, for example `MSDataset`, `MassSpectrometry`, `MaterialMSSample`, and `MassSpectrometer`.
   - **Slots and attributes:** Use `snake_case`, for example `was_generated_by` and `scan_polarity`.
   - **Enums and permissible values:** Use PascalCase ending in `Enum` for enum names, for example `ScanPolarityEnum`. Use `snake_case` for permissible values, for example `positive_scan`.
 - **Generated Artifacts:**

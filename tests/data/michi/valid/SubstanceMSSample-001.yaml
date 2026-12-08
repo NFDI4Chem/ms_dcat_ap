@@ -1,0 +1,28 @@
+id: https://example.org/samples/rutin-standard
+title: Rutin reference solution
+solvent:
+  - id: https://example.org/samples/rutin-standard/solvent/methanol
+    composed_of:
+      - id: CHEBI:17790
+        title: Methanol
+    has_quantitative_attribute:
+      - value: 0.7
+        has_quantity_type: http://qudt.org/vocab/quantitykind/VolumeFraction
+  - id: https://example.org/samples/rutin-standard/solvent/water
+    composed_of:
+      - id: CHEBI:15377
+        title: Water
+    has_quantitative_attribute:
+      - value: 0.3
+        has_quantity_type: http://qudt.org/vocab/quantitykind/VolumeFraction
+injection_volume:
+  value: 5.0
+  has_quantity_type: qudt:Volume
+  unit: unit:MicroL
+composed_of:
+  - id: CHEBI:28527
+    title: Rutin
+has_concentration:
+  - value: 10.0
+    has_quantity_type: http://qudt.org/vocab/quantitykind/AmountOfSubstanceConcentration
+    unit: unit:MicroMOL-PER-L

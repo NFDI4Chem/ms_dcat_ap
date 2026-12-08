@@ -1,0 +1,11 @@
+id: https://example.org/samples/historical-leaf-extract
+title: Historical plant extract
+solvent:
+  - id: https://example.org/samples/historical-leaf-extract/solvent/methanol
+    composed_of:
+      - id: CHEBI:17790
+        title: Methanol
+  - id: https://example.org/samples/historical-leaf-extract/solvent/water
+    composed_of:
+      - id: CHEBI:15377
+        title: Water

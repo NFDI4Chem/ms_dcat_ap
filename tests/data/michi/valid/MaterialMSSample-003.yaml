@@ -1,0 +1,6 @@
+id: https://example.org/samples/leaf-extract-003
+title: Leaf extract with unreported solvent
+injection_volume:
+  value: 5.0
+  has_quantity_type: qudt:Volume
+  unit: unit:MicroL
