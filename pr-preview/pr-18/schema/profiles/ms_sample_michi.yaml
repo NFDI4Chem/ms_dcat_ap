@@ -1,0 +1,19 @@
+id: https://w3id.org/NFDI4Chem/ms-dcat-ap/profiles/michi/sample
+name: ms-sample-michi
+title: ms-sample-michi
+description: Sample definitions for the michi profile.
+license: MIT
+default_prefix: ms_dcat_ap
+
+prefixes:
+  ms_dcat_ap: https://w3id.org/NFDI4Chem/ms-dcat-ap/
+
+imports:
+  - ../common/ms_sample
+
+slots:
+  injection_volume:
+    description: >
+      The volume of liquid sample injected into the mass spectrometer for analysis.
+    range: Volume
+    required: true
